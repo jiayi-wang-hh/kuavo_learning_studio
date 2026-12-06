@@ -1,0 +1,65 @@
+{
+  "K": [
+    405.47247314453125,
+    0.0,
+    421.007080078125,
+    0.0,
+    405.5677490234375,
+    237.82095336914062,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "D": [
+    -0.03226317837834358,
+    0.03617659583687782,
+    0.0004630023904610425,
+    0.000877097831107676,
+    -0.012717708013951778,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "width": 848,
+  "height": 480,
+  "source_resize": true,
+  "timeout": 3,
+  "target_frame": "base_link",
+  "source_frame": "cam_h_color_optical_frame",
+  "robot_model": "biped_s49",
+  "head_command_deg": [
+    0,
+    25
+  ],
+  "base_from_color": [
+    [
+      -0.0029332808551894626,
+      -0.7311915880899988,
+      0.6821658576694163,
+      0.12735791777353864
+    ],
+    [
+      -0.9999921082674089,
+      0.003972613174878803,
+      -4.1802693573495197e-05,
+      -0.02382899856567382
+    ],
+    [
+      -0.002679415295729578,
+      -0.6821605968179256,
+      -0.7311974705116839,
+      0.6938339484867787
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "calibration_status": "urdf_model",
+  "transform_source": "s49_head25_rx180_operator_accepted",
+  "basis": "s49 URDF mount; Nov3 recorded camera internal TF; body-X180 bridge; 5 bags/15 projected poses reviewed on 2026-11-06",
+  "acceptance": "User accepts observed residual projection offsets for the current pipeline; not measured absolute calibration.",
+  "provenance": "Shared s49/head25 setup confirmed by user; copied model-based transform, not new measured calibration."
+}

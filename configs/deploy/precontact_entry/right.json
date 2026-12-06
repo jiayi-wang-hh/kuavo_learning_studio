@@ -1,0 +1,202 @@
+{
+  "schema": 2,
+  "skill": "right",
+  "unit": "radians",
+  "dataset": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/package_on_right_side/lerobot",
+  "sources": [
+    {
+      "path": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/package_on_right_side/lerobot/data/chunk-000/file-000.parquet",
+      "sha256": "e5a400dcb94944bb17c0f39683518e306c96f1ab7accc5b6252bbf9b7a947638"
+    }
+  ],
+  "method": "explicit visually reviewed measured preparation frames; no sampling or time-window fallback",
+  "review_file": "/home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/right_review.json",
+  "review_sha256": "e5f07b021c5b9338e47bc3f563af3db6cab1ad25d8904b126db6d9add2e6f82d",
+  "limitations": "Head/wrist still-image review supports conservative preparation, not exact first-contact timing or path clearance.",
+  "candidates": [
+    {
+      "id": "A",
+      "episode": 15,
+      "frame": 21,
+      "timestamp": 2.0999999046325684,
+      "target": [
+        0.14511528611183167,
+        0.14380082488059998,
+        -0.08747800439596176,
+        -2.207597494125366,
+        0.1753588169813156,
+        -0.08236649632453918,
+        0.5882683396339417,
+        -0.1391657143831253,
+        -0.15677054226398468,
+        -0.04031706973910332,
+        -1.9043024778366089,
+        0.5044342279434204,
+        0.5351858735084534,
+        0.44596949219703674
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "B",
+      "episode": 6,
+      "frame": 14,
+      "timestamp": 1.399999976158142,
+      "target": [
+        0.14518232643604279,
+        0.14380067586898804,
+        -0.08747844398021698,
+        -2.2079811096191406,
+        0.17535994946956635,
+        -0.08236686885356903,
+        0.5886492729187012,
+        0.09617243707180023,
+        -0.1430380940437317,
+        0.12981681525707245,
+        -2.007323980331421,
+        0.01615026406943798,
+        0.006845324300229549,
+        0.22054778039455414
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "C",
+      "episode": 23,
+      "frame": 46,
+      "timestamp": 4.599999904632568,
+      "target": [
+        0.14524459838867188,
+        0.1437995582818985,
+        -0.08633306622505188,
+        -2.2075986862182617,
+        0.17536048591136932,
+        -0.08236774802207947,
+        0.5882664918899536,
+        0.12398813664913177,
+        -0.1544627994298935,
+        -0.44505956768989563,
+        -1.587041974067688,
+        0.4479237496852875,
+        0.33791208267211914,
+        -0.10217892378568649
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "D",
+      "episode": 29,
+      "frame": 35,
+      "timestamp": 3.5,
+      "target": [
+        0.14514043927192688,
+        0.1437990665435791,
+        -0.0859525203704834,
+        -2.2075998783111572,
+        0.17535759508609772,
+        -0.0820121318101883,
+        0.5882664918899536,
+        -0.2572707533836365,
+        -0.18993395566940308,
+        -0.21732309460639954,
+        -1.5572625398635864,
+        0.6642557978630066,
+        0.39744773507118225,
+        0.06488309055566788
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "E",
+      "episode": 16,
+      "frame": 28,
+      "timestamp": 2.799999952316284,
+      "target": [
+        0.1448427438735962,
+        0.14380012452602386,
+        -0.08747828006744385,
+        -2.2075979709625244,
+        0.17535756528377533,
+        -0.08198750019073486,
+        0.5882660746574402,
+        -0.24545292556285858,
+        -0.14799591898918152,
+        -0.03611566871404648,
+        -1.7017381191253662,
+        0.5574791431427002,
+        0.4054819345474243,
+        0.5195942521095276
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "F",
+      "episode": 26,
+      "frame": 34,
+      "timestamp": 3.4000000953674316,
+      "target": [
+        0.1450909674167633,
+        0.1437998116016388,
+        -0.08595240116119385,
+        -2.2075986862182617,
+        0.17536216974258423,
+        -0.08236660063266754,
+        0.5882663130760193,
+        0.34871935844421387,
+        -0.08660252392292023,
+        -0.2653861343860626,
+        -2.097012519836426,
+        0.26024770736694336,
+        0.39289483428001404,
+        0.15757624804973602
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "G",
+      "episode": 22,
+      "frame": 23,
+      "timestamp": 2.299999952316284,
+      "target": [
+        0.14506983757019043,
+        0.143800288438797,
+        -0.08633390814065933,
+        -2.2075986862182617,
+        0.17535945773124695,
+        -0.08236762881278992,
+        0.5882681012153625,
+        -0.006917278282344341,
+        -0.13998615741729736,
+        0.0825115367770195,
+        -1.8150526285171509,
+        0.49149200320243835,
+        0.2174135148525238,
+        0.1293536275625229
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "H",
+      "episode": 20,
+      "frame": 23,
+      "timestamp": 2.299999952316284,
+      "target": [
+        0.1451994776725769,
+        0.14380007982254028,
+        -0.08709701150655746,
+        -2.2075982093811035,
+        0.1753595918416977,
+        -0.08198494464159012,
+        0.5882669687271118,
+        0.17647364735603333,
+        -0.06560681015253067,
+        -0.26576870679855347,
+        -2.152653932571411,
+        0.09933994710445404,
+        0.49744051694869995,
+        0.27852341532707214
+      ],
+      "visual_review": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    }
+  ]
+}

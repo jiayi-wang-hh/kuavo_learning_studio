@@ -124,7 +124,7 @@ class EntryTests(unittest.TestCase):
         self.assertLessEqual(max(abs(q[7]-p[7]) for p,q in zip(state['commands'],state['commands'][1:])),.25/100+1e-8)
         state,wait,send=self.fixture()
         state['q'][0]=.5
-        with self.assertRaisesRegex(RuntimeError,'Left arm drifted'): self.run_motion(state,wait,send)
+        with self.assertRaisesRegex(RuntimeError,'tracking error|Left arm drifted'): self.run_motion(state,wait,send)
         self.assertFalse(state['commands'])
 
 

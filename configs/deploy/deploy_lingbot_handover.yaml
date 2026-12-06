@@ -13,10 +13,14 @@ env:  # 推理环境设置
 
 inference:  # 推理和评测设置
   safety_enabled: true
-  safety_task: "bottle_pick" #"apple_pick"
-  go_bag_path: /home/kuavo/yuanmeng/start_bag/bottle_handover_start_1.bag # 推理时使用的rosbag路径
+  safety_task: "bottle_pick"
+  go_bag_path: /home/kuavo/yuanmeng/start_bag/bottle_handover_start_1.bag # Same startup bag as existing handover deployment.
   policy_type: client  # 要加载的模型类型,kuavo_server模式选择client, 选择client模式后下面的pretrained_path失去作用
   pretrained_path: /path/to/checkpoint # 要加载的权重路径。
   eval_episodes: 10  # 评测跑多少条
-  max_episode_steps: 200  # 每条最多跑多少步
+  max_episode_steps: 2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  # 每条最多跑多少步
   task_prompt: "Pick up the bottle with right hand, hand it over to left hand, then put it in the basket."
+  # "pick the package from the near side and place it on the yellow platform"
+  # "Pick parcels from left and place them in the middle platform for weighting, then place them in the right basket"1
+# Used by eval.py menu 9/10; package config retains its original default.
+skill_demo_config: configs/deploy/lingbot_handover_demo.yaml

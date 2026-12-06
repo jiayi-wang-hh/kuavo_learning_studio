@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "stage": "left_empty_right_early_approach",
+  "unit": "radians",
+  "source": "Normal demonstration early-right-approach frame; both arms from same real sample",
+  "dataset": "/media/data/training_data/task3_package_pick_place_pack_flip_lerobot/lerobot",
+  "sources": [
+    {
+      "path": "/media/data/training_data/task3_package_pick_place_pack_flip_lerobot/lerobot/data/chunk-000/file-000.parquet",
+      "sha256": "83d4f9c5e17b9713a28375d60629c248e19a68f7d9742d5307ee2e835ad0ac2f"
+    }
+  ],
+  "target": [
+    -0.36459842324256897,
+    -0.07134662568569183,
+    -0.28011882305145264,
+    -1.7181696891784668,
+    -0.28050002455711365,
+    -0.004552614409476519,
+    0.5943710207939148,
+    -0.37220388650894165,
+    -0.149138942360878,
+    0.06232358142733574,
+    -1.6208795309066772,
+    0.4117482006549835,
+    0.35971978306770325,
+    0.21060813963413239
+  ],
+  "representative": {
+    "episode": 30,
+    "frame": 155,
+    "timestamp": 15.5,
+    "right_phase": 0.27762602333061565,
+    "left_range_rad": 0.03966665267944336,
+    "left_release_frame": 108,
+    "right_close_frame": 241
+  },
+  "right_eef_delta_since_left_release_m": [
+    0.05091846819082024,
+    0.05615439387661397,
+    0.018209011974606476
+  ],
+  "review_status": "accepted",
+  "review": {
+    "target_sha256": "93a89e377822896bfd6d0a51a415ca77328a9fa7f5b25e1e7b8fdfd3b681bb94",
+    "evidence": "report/assets/normal_handoff/early_candidates_review.jpg",
+    "note": "Middle row: head and both wrists show empty left hand withdrawn to left area, right hand open and still clear of platform parcel. No contact/collision certificate."
+  },
+  "limitations": "Pose supplies a proprioceptive phase cue, not explicit policy memory or a guarantee of correct resumed behavior. Direct interpolation is not obstacle-aware."
+}

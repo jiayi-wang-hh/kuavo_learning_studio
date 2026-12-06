@@ -1,5 +1,7 @@
 # Passive VLM Monitor：只观察、记录
 
+> 2026-11-09更新：当前默认 normal/front/multi/right 单token四分类、四个常驻VLA服务。升级后需重启Qwen与skill_service一次。完整当前流程见 [Pipeline](../report/13_PACKAGE_SORTING_VLM_VLA_PIPELINE.md)。下文二分类/双技能内容保留作历史操作参考；新流程以完整文档为准。
+
 脚本 `vlm_test/passive_vlm_monitor.py` 独立运行，不启动 VLA，不调用服务端推理接口，不构造机器人环境或 SDK，不创建动作/暂停/切换 publisher 或 service client。`recovery` 只产生日志和终端提示。Ctrl+C 只结束 Monitor，会等待自己的当前推理完成以保存审计记录。
 
 本阶段仅提供脚本和用户操作步骤，未运行 Monitor、ROS 探测、模型或单元测试。不要把这份说明当作已经通过运行验证。

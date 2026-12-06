@@ -67,7 +67,7 @@ def read_episode(dataset_root, labels_root, ep):
     np.testing.assert_allclose(rows["timestamp"], labels["timestamp"], atol=1e-4)
     np.testing.assert_allclose(rows["observation.state"], labels["state"], atol=1e-6)
     tasks = pq.read_table(dataset_root / "meta/tasks.parquet").to_pylist()
-    task_map = {r["task_index"]: r["__index_level_0__"] for r in tasks}
+    task_map = {r["task_index"]: r["task"] if "task" in r else r["__index_level_0__"] for r in tasks}
     valid = labels["valid"] & ~labels["overlap"] & (labels["phase"] >= 0) & (labels["phase"] < 6)
     return labels, rows, meta, info, task_map, np.flatnonzero(valid)
 
@@ -83,7 +83,7 @@ def load_frozen(args):
     from lingbotvla.data.vla_data.utils import FeatureTransform
 
     # Reuse the deployment loader only, without constructing a server/adapter.
-    holder = SimpleNamespace(use_compile=False, robot_norm_path=str(LINGBOT / "assets/norm_stats/kuavo_package.json"))
+    holder = SimpleNamespace(use_compile=False, robot_norm_path=str(args.norm_stats))
     previous_dtype = torch.get_default_dtype()
     try:
         torch.set_default_dtype(torch.bfloat16)
@@ -146,7 +146,7 @@ def run(args):
         if ep not in splits:
             raise ValueError(f"Episode {ep} absent from label splits")
         data = read_episode(args.dataset, args.labels, ep)
-        selected = data[-1][:20] if args.smoke else data[-1]
+        selected = data[-1][:20] if args.smoke else data[-1][data[-1] % args.frame_stride == 0]
         prepared.append((ep, data, selected))
         print(json.dumps({"episode": ep, "split": splits[ep], "selected_valid_frames": len(selected),
                           "label_alignment": "passed"}), flush=True)
@@ -165,7 +165,7 @@ def run(args):
     report = {"checkpoint": str(args.checkpoint.resolve()), "qwen": str(args.qwen.resolve()),
               "pooling": args.pooling, "dimension": 2048, "dtype": "float16", "smoke": args.smoke,
               "loading": "strict=True passed", "episodes": [], "torch_version": torch.__version__,
-              "batch_size": args.batch_size, "cpu_threads": args.cpu_threads,
+              "batch_size": args.batch_size, "cpu_threads": args.cpu_threads, "frame_stride": args.frame_stride,
               "model_load_seconds": load_seconds, "gpu": torch.cuda.get_device_name(),
               "selection": selection}
     torch.cuda.reset_peak_memory_stats()
@@ -242,16 +242,18 @@ def main():
                           ("labels", LABELS), ("output", OUTPUT)):
         parser.add_argument(f"--{name}", type=Path, default=default)
     parser.add_argument("--pooling", nargs="+", choices=("all", "vision", "language"), default=["all", "vision", "language"])
+    parser.add_argument("--norm-stats", type=Path, default=LINGBOT / "assets/norm_stats/kuavo_package.json", help="Task-specific normalization statistics")
     parser.add_argument("--episodes", nargs="+", type=int)
     parser.add_argument("--selection", type=Path, help="Pilot JSON containing original train/val episode IDs")
     parser.add_argument("--run-name", default="full", help="Output subdirectory; pilot runs should use pilot_v1")
     parser.add_argument("--batch-size", type=int, default=1)
+    parser.add_argument("--frame-stride", type=int, default=1, help="Extract every Nth episode frame")
     parser.add_argument("--cpu-threads", type=int, default=4)
     parser.add_argument("--smoke", action="store_true", help="Episode 000, first 20 valid frames only")
     parser.add_argument("--validate-only", action="store_true", help="Check labels/splits/data without loading model")
     args = parser.parse_args()
-    if args.batch_size < 1 or args.cpu_threads < 1:
-        parser.error("batch-size and cpu-threads must be positive")
+    if args.batch_size < 1 or args.cpu_threads < 1 or args.frame_stride < 1:
+        parser.error("batch-size, cpu-threads and frame-stride must be positive")
     if Path(args.run_name).name != args.run_name or args.run_name in (".", ".."):
         parser.error("run-name must be a single directory name")
     run(args)

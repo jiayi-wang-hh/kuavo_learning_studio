@@ -1,0 +1,4 @@
+{
+  "definition_version": "right_hand_chest_ready_v5",
+  "skill_prompt": "Inspect ONE current head-camera RGB image of the Kuavo bottle handover. Answer Y when the right robot hand is clearly carrying the bottle fully clear of the table, raised enough that the left hand could approach it from the side without reaching down to the tabletop. Judge from the overall bottle and right-arm pose. A clear modest lift is enough. The bottle may be tilted, the left hand may still be parked, and partial occlusion of the fingers or bottle tip is acceptable if the rest of the image clearly shows the bottle is supported and off the table. Answer N for dragging, pushing, rolling, or merely standing the bottle upright while it is still supported by the table. If the image does not let you distinguish a lift from tabletop contact, answer N. Ignore human hands. Output exactly Y or N."
+}

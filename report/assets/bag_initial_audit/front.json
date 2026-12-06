@@ -1,0 +1,74 @@
+{
+  "/cam_r/color/image_raw/compressed": {
+    "bag_time": 1792664070.8975716,
+    "header_time": 1792664070.868917,
+    "image": "/tmp/bag_entry_audit/front_cam_r.jpg"
+  },
+  "/sensors_data_raw": {
+    "bag_time": 1792664070.8982797,
+    "header_time": 1792664070.896997,
+    "arms": [
+      -0.11613903214798907,
+      0.09573445016745497,
+      -0.18666129777559867,
+      -2.0504298151237697,
+      -0.07679622152237137,
+      -0.13768167216825064,
+      0.4986205585399262,
+      -0.06998085140027789,
+      -0.12777883583908656,
+      -0.09028968878879769,
+      -1.8036162117001262,
+      -0.10135266515053282,
+      0.3883110355894588,
+      0.27965310693267253
+    ]
+  },
+  "/cam_h/color/image_raw/compressed": {
+    "bag_time": 1792664070.9029908,
+    "header_time": 4267.129853,
+    "image": "/tmp/bag_entry_audit/front_cam_h.jpg"
+  },
+  "/control_robot_hand_position": {
+    "bag_time": 1792664070.9038541,
+    "header_time": 1792664070.9037707,
+    "message": "header: \n  seq: 88174\n  stamp: \n    secs: 1792664070\n    nsecs: 903770757\n  frame_id: ''\nleft_hand_position: [0, 100, 0, 0, 0, 0]\nright_hand_position: [0, 100, 0, 0, 0, 0]"
+  },
+  "/cam_l/color/image_raw/compressed": {
+    "bag_time": 1792664070.906912,
+    "header_time": 1792664070.8787293,
+    "image": "/tmp/bag_entry_audit/front_cam_l.jpg"
+  },
+  "/dexhand/state": {
+    "bag_time": 1792664070.922287,
+    "header_time": 1792664070.8923488,
+    "names": [
+      "l_thumb",
+      "l_thumb_aux",
+      "l_index",
+      "l_middle",
+      "l_ring",
+      "l_pinky",
+      "r_thumb",
+      "r_thumb_aux",
+      "r_index",
+      "r_middle",
+      "r_ring",
+      "r_pinky"
+    ],
+    "position": [
+      0.0,
+      99.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      99.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

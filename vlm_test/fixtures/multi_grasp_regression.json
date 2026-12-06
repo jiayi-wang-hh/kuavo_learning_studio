@@ -1,0 +1,61 @@
+{
+  "description": "Normal single-parcel grasp hard negatives plus real two-parcel positives. Local sources are read-only; this tiny curated set is not a general accuracy estimate.",
+  "examples": [
+    {
+      "id": "normal_grasp_152143",
+      "truth": "normal",
+      "image": "outputs/skill_demo/20261109T152129_315766Z/monitor/20261109T152130_713920Z/images/0_00000363_1794237703080563968.png",
+      "old_prediction": "normal",
+      "label_basis": "Operator reported normal grasp; visual inspection shows one blue platform parcel, no second body."
+    },
+    {
+      "id": "normal_grasp_152145",
+      "truth": "normal",
+      "image": "outputs/skill_demo/20261109T152129_315766Z/monitor/20261109T152130_713920Z/images/0_00000424_1794237705116312064.png",
+      "old_prediction": "normal",
+      "label_basis": "Operator reported normal grasp; visual inspection shows one blue platform parcel, no second body."
+    },
+    {
+      "id": "normal_grasp_152146",
+      "truth": "normal",
+      "image": "outputs/skill_demo/20261109T152129_315766Z/monitor/20261109T152130_713920Z/images/0_00000454_1794237706117501952.png",
+      "old_prediction": "multi",
+      "label_basis": "Operator reported normal grasp; visual inspection shows one blue platform parcel, no second body."
+    },
+    {
+      "id": "normal_grasp_152147",
+      "truth": "normal",
+      "image": "outputs/skill_demo/20261109T152129_315766Z/monitor/20261109T152130_713920Z/images/0_00000484_1794237707118695936.png",
+      "old_prediction": "multi",
+      "label_basis": "Operator reported normal grasp; visual inspection shows one blue platform parcel, no second body."
+    },
+    {
+      "id": "normal_grasp_152148",
+      "truth": "normal",
+      "image": "outputs/skill_demo/20261109T152129_315766Z/monitor/20261109T152130_713920Z/images/0_00000514_1794237708119890944.png",
+      "old_prediction": "multi",
+      "label_basis": "Operator reported normal grasp; visual inspection shows one blue platform parcel, no second body."
+    },
+    {
+      "id": "trained_multi_episode_0_start",
+      "truth": "multi",
+      "video": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/two_packages/lerobot/videos/observation.images.head_cam_h/chunk-000/file-000.mp4",
+      "video_time_s": 0.0,
+      "label_basis": "Two platform parcels in training demonstration initial frame, visually inspected; not a held-out accuracy set."
+    },
+    {
+      "id": "trained_multi_episode_14_start",
+      "truth": "multi",
+      "video": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/two_packages/lerobot/videos/observation.images.head_cam_h/chunk-000/file-000.mp4",
+      "video_time_s": 201.6,
+      "label_basis": "Two platform parcels in training demonstration initial frame, visually inspected; not a held-out accuracy set."
+    },
+    {
+      "id": "trained_multi_episode_29_start",
+      "truth": "multi",
+      "video": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/two_packages/lerobot/videos/observation.images.head_cam_h/chunk-000/file-000.mp4",
+      "video_time_s": 410.3999999999999,
+      "label_basis": "Two platform parcels in training demonstration initial frame, visually inspected; not a held-out accuracy set."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "definition_version": "bottle_handover_fallen_v1",
+  "output_contract": "one_token",
+  "output_labels": [
+    "normal",
+    "fallen"
+  ],
+  "skill_prompt": "Inspect ONE current RGB image of the Kuavo bottle handover workspace. Locate the bottle, the white table, the marked initial right-hand pickup area and the receiving basket from this image; do not use fixed pixels. The Normal task is: pick the standing bottle with the right hand, hand it over to the left hand, and place it in the basket.\nOutput fallen only when the task bottle has toppled and is lying unsupported by a robot grasp on the table in the initial pickup/work area, requiring the right-hand drag-and-pick Recovery. Its long body rests sideways along the table instead of standing on its base. A bottle can lean against a marking or object and still be fallen when its body lies on the table. Floor contact or a visible fall event is not required.\nOutput normal for a standing bottle; a bottle clearly grasped and carried/lifted by either robot hand during pickup or handover (even tilted or horizontal); the bottle placed in the receiving basket; or an empty work area without a clearly fallen bottle. A closed hand alone is not proof of a successful grasp: a bottle visibly lying on the table remains fallen. Robot hands/arms are not bottles. Ignore the operator's body and hands as classification targets; the operator's presence, touch or departure does not by itself determine the label. Partial robot-hand or operator occlusion alone is not evidence of a fall or successful pickup; inspect the visible bottle and its support. During normal handover, bottle tilt is expected and is not failure while the bottle is supported by the hands.\nReturn ONLY normal or fallen. One token. No JSON, explanation, coordinates or markdown.",
+  "limitations": "Single RGB image cannot prove contact or distinguish all fully occluded states. Requires labelled camera-only and task-motion evaluation; not yet validated on live robot."
+}

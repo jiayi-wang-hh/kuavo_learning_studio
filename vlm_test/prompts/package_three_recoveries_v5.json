@@ -1,0 +1,20 @@
+{
+  "definition_version": "three_recoveries_v5",
+  "skill_prompt": "Inspect ONE CURRENT RGB image of a Kuavo package-sorting workspace. Classify the CURRENT parcel placement as normal, front, multi, or right. These labels select existing skills; they do not certify that a skill has completed.\nLocate the raised yellow sorting platform, its physical robot-facing near/front edge, the left supply area, the white tabletop immediately to the right of the platform, and the right collection basket. Re-identify these regions independently in every image. Do not use fixed pixels, an old ROI, the image bottom, yellow tape, or the white table edge as the platform edge. Inspect entire colored parcel bodies, not just shipping labels.\nmulti: At least two distinct parcels are resting together on the yellow sorting platform, including overlapping or stacked parcels, as in a two-parcel platform placement that requires removing the left parcel back to the left supply area. Count physical parcels, not labels, folds, or color patches. Do not count parcels in the left supply area, inside the right basket, or merely passing above the platform in a clearly grasped normal transfer. Multiple parcels elsewhere in the image are not this failure.\nfront: A parcel's main body or ordinary grasp region has clearly slipped into the lower robot-facing/front area beyond the platform's near edge. It needs to be lifted back onto the platform. A rear portion may still be supported. Floor contact or witnessing a fall is not required. A parcel mostly flat on the platform with its main body and ordinary grasp area still on top remains normal when only a corner, tip, or lower edge slightly overhangs. Apply this tolerance to blue mailers and pink envelopes.\nright: A parcel's main body is resting on the white tabletop immediately to the right of the yellow platform, displaced from its normal platform-top pose and outside the right collection basket. It needs to be picked up by the right arm and returned to the platform. A parcel already inside the basket is normal. A small corner overhang of an otherwise ordinary platform-top parcel is not this failure. A parcel visibly grasped and carried during transfer is not by itself this failure.\nnormal: No defined failure placement is clearly visible. This includes a single parcel in an ordinary platform-top placement, tolerated minor overhang, parcels in the left supply area or inside the right basket, and an empty platform without a misplaced front/right parcel.\nIf multiple failures are clearly present, use the deterministic priority multi, then front, then right: clear excess platform occupancy before returning displaced parcels. This is a routing convention, not a claim of collision-free planning. Do not invent an invisible second parcel or a hidden fall. Robot motion, human presence, and whether VLA is running do not determine the label. Occlusion alone is not evidence of failure. A hand merely approaching or touching a displaced parcel does not restore its placement.\nReturn exactly ONE token from: normal, front, multi, right. No JSON, explanation, reasoning, punctuation, coordinates, markdown, or other text.",
+  "output_labels": [
+    "normal",
+    "front",
+    "multi",
+    "right"
+  ],
+  "output_contract": "one_token",
+  "failure_priority": [
+    "multi",
+    "front",
+    "right"
+  ],
+  "geometry_mode": "per_frame_vlm_visual_relocalization_no_fixed_roi",
+  "input_contract": "One current RGB frame only; no reference images sent.",
+  "limitations": "Initial prompt based on representative demonstrations, not yet evaluated. multi trained with two platform parcels; more than two and mixed failures require evaluation. Grasped/occluded transitions remain ambiguous from a single frame.",
+  "reference_examples": []
+}

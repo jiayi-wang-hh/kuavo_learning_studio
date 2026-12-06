@@ -1,0 +1,441 @@
+[
+  {
+    "episode": 0,
+    "frames": 276,
+    "prefix_frames": [
+      0,
+      0
+    ],
+    "prefix_count": 1,
+    "start_frame": 12,
+    "preclose_frame": 83,
+    "closing_frame": 84,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  {
+    "episode": 1,
+    "frames": 243,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 23,
+    "preclose_frame": 101,
+    "closing_frame": 102,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ]
+  },
+  {
+    "episode": 2,
+    "frames": 258,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 15,
+    "preclose_frame": 89,
+    "closing_frame": 90,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ]
+  },
+  {
+    "episode": 3,
+    "frames": 250,
+    "prefix_frames": [
+      0,
+      4
+    ],
+    "prefix_count": 5,
+    "start_frame": 23,
+    "preclose_frame": 109,
+    "closing_frame": 110,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  {
+    "episode": 4,
+    "frames": 271,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 18,
+    "preclose_frame": 88,
+    "closing_frame": 89,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  {
+    "episode": 5,
+    "frames": 225,
+    "prefix_frames": [
+      0,
+      7
+    ],
+    "prefix_count": 8,
+    "start_frame": 21,
+    "preclose_frame": 66,
+    "closing_frame": 67,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  {
+    "episode": 6,
+    "frames": 214,
+    "prefix_frames": [
+      0,
+      7
+    ],
+    "prefix_count": 8,
+    "start_frame": 18,
+    "preclose_frame": 75,
+    "closing_frame": 76,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  {
+    "episode": 7,
+    "frames": 200,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 18,
+    "preclose_frame": 71,
+    "closing_frame": 72,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  {
+    "episode": 8,
+    "frames": 209,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 15,
+    "preclose_frame": 70,
+    "closing_frame": 71,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  {
+    "episode": 9,
+    "frames": 225,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 13,
+    "preclose_frame": 62,
+    "closing_frame": 63,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  {
+    "episode": 10,
+    "frames": 210,
+    "prefix_frames": [
+      0,
+      4
+    ],
+    "prefix_count": 5,
+    "start_frame": 7,
+    "preclose_frame": 78,
+    "closing_frame": 79,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "episode": 11,
+    "frames": 203,
+    "prefix_frames": [
+      0,
+      8
+    ],
+    "prefix_count": 9,
+    "start_frame": 11,
+    "preclose_frame": 72,
+    "closing_frame": 73,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  {
+    "episode": 12,
+    "frames": 178,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 17,
+    "preclose_frame": 59,
+    "closing_frame": 60,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  {
+    "episode": 13,
+    "frames": 218,
+    "prefix_frames": [
+      0,
+      9
+    ],
+    "prefix_count": 10,
+    "start_frame": 13,
+    "preclose_frame": 68,
+    "closing_frame": 69,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  {
+    "episode": 14,
+    "frames": 197,
+    "prefix_frames": [
+      0,
+      4
+    ],
+    "prefix_count": 5,
+    "start_frame": 12,
+    "preclose_frame": 67,
+    "closing_frame": 68,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      24,
+      25,
+      26,
+      27,
+      28
+    ]
+  },
+  {
+    "episode": 15,
+    "frames": 171,
+    "prefix_frames": [
+      0,
+      1
+    ],
+    "prefix_count": 2,
+    "start_frame": 4,
+    "preclose_frame": 47,
+    "closing_frame": 48,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  {
+    "episode": 16,
+    "frames": 151,
+    "prefix_frames": [
+      0,
+      1
+    ],
+    "prefix_count": 2,
+    "start_frame": 2,
+    "preclose_frame": 48,
+    "closing_frame": 49,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  {
+    "episode": 17,
+    "frames": 218,
+    "prefix_frames": [
+      0,
+      0
+    ],
+    "prefix_count": 1,
+    "start_frame": 10,
+    "preclose_frame": 72,
+    "closing_frame": 73,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  {
+    "episode": 18,
+    "frames": 159,
+    "prefix_frames": [
+      0,
+      1
+    ],
+    "prefix_count": 2,
+    "start_frame": 3,
+    "preclose_frame": 18,
+    "closing_frame": 19,
+    "boundary_source": "first right command or feedback >0.15; conservative earliest boundary",
+    "middle_approach_frames": [
+      10
+    ]
+  }
+]

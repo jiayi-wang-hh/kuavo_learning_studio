@@ -1,0 +1,390 @@
+{
+  "source": "outputs/skill_demo/20261117T113429_750035Z/decisions.jsonl",
+  "boundary": 1794915290.6580255,
+  "expected": "normal",
+  "votes": [
+    {
+      "wall_s": 1794915290.8213158,
+      "snapshot": {
+        "last": null,
+        "streak": 0,
+        "fresh": false,
+        "last_seen_mono": 332305.64113198,
+        "last_event": "accepted",
+        "recent_votes": []
+      }
+    },
+    {
+      "wall_s": 1794915291.825,
+      "snapshot": {
+        "last": {
+          "skill": "normal",
+          "stamp_s": 1794915291.1868238,
+          "stamp_ns": 1794915291186823936,
+          "streak_start_stamp_s": 1794915291.1868238,
+          "received_mono": 332307.034563545,
+          "completed_at_utc": "2026-11-17T11:34:51.798940+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332307.654637387,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "normal",
+            "stamp_s": 1794915291.1868238,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915292.8333237,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915292.18801,
+          "stamp_ns": 1794915292188009984,
+          "streak_start_stamp_s": 1794915292.18801,
+          "received_mono": 332308.035116251,
+          "completed_at_utc": "2026-11-17T11:34:52.808789+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332308.662955919,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "normal",
+            "stamp_s": 1794915291.1868238,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915292.18801,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915293.83871,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915293.1892018,
+          "stamp_ns": 1794915293189201920,
+          "streak_start_stamp_s": 1794915292.18801,
+          "received_mono": 332309.036987511,
+          "completed_at_utc": "2026-11-17T11:34:53.828092+00:00",
+          "package_count": 1
+        },
+        "streak": 2,
+        "fresh": true,
+        "last_seen_mono": 332309.668348065,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "normal",
+            "stamp_s": 1794915291.1868238,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915292.18801,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915293.1892018,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915294.8534703,
+      "snapshot": {
+        "last": {
+          "skill": "normal",
+          "stamp_s": 1794915294.190391,
+          "stamp_ns": 1794915294190391040,
+          "streak_start_stamp_s": 1794915294.190391,
+          "received_mono": 332310.05197565,
+          "completed_at_utc": "2026-11-17T11:34:54.822627+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332310.683099431,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915292.18801,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915293.1892018,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915294.190391,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915295.9134235,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915295.191583,
+          "stamp_ns": 1794915295191582976,
+          "streak_start_stamp_s": 1794915295.191583,
+          "received_mono": 332311.052994095,
+          "completed_at_utc": "2026-11-17T11:34:55.852451+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332311.743055355,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915293.1892018,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915294.190391,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915295.191583,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915296.8683467,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915296.2261481,
+          "stamp_ns": 1794915296226148096,
+          "streak_start_stamp_s": 1794915295.191583,
+          "received_mono": 332312.07448752,
+          "completed_at_utc": "2026-11-17T11:34:56.825775+00:00",
+          "package_count": 1
+        },
+        "streak": 2,
+        "fresh": true,
+        "last_seen_mono": 332312.697975753,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "normal",
+            "stamp_s": 1794915294.190391,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915295.191583,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915296.2261481,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915297.927035,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915297.2273421,
+          "stamp_ns": 1794915297227342080,
+          "streak_start_stamp_s": 1794915295.191583,
+          "received_mono": 332313.07495424,
+          "completed_at_utc": "2026-11-17T11:34:57.877054+00:00",
+          "package_count": 1
+        },
+        "streak": 3,
+        "fresh": true,
+        "last_seen_mono": 332313.756668117,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915295.191583,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915296.2261481,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915297.2273421,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915298.882477,
+      "snapshot": {
+        "last": {
+          "skill": "normal",
+          "stamp_s": 1794915298.228535,
+          "stamp_ns": 1794915298228535040,
+          "streak_start_stamp_s": 1794915298.228535,
+          "received_mono": 332314.078671511,
+          "completed_at_utc": "2026-11-17T11:34:58.845393+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332314.712111186,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915296.2261481,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915297.2273421,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915298.228535,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915299.9374442,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915299.2631009,
+          "stamp_ns": 1794915299263100928,
+          "streak_start_stamp_s": 1794915299.2631009,
+          "received_mono": 332315.111854127,
+          "completed_at_utc": "2026-11-17T11:34:59.862019+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332315.767076448,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915297.2273421,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915298.228535,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915299.2631009,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915300.9415503,
+      "snapshot": {
+        "last": {
+          "skill": "normal",
+          "stamp_s": 1794915300.2642822,
+          "stamp_ns": 1794915300264282112,
+          "streak_start_stamp_s": 1794915300.2642822,
+          "received_mono": 332316.112680945,
+          "completed_at_utc": "2026-11-17T11:35:00.856030+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332316.771182151,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "normal",
+            "stamp_s": 1794915298.228535,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915299.2631009,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915300.2642822,
+            "package_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "wall_s": 1794915301.99972,
+      "snapshot": {
+        "last": {
+          "skill": "front",
+          "stamp_s": 1794915301.2654889,
+          "stamp_ns": 1794915301265488896,
+          "streak_start_stamp_s": 1794915301.2654889,
+          "received_mono": 332317.113126936,
+          "completed_at_utc": "2026-11-17T11:35:01.920257+00:00",
+          "package_count": 1
+        },
+        "streak": 1,
+        "fresh": true,
+        "last_seen_mono": 332317.829346925,
+        "last_event": "accepted",
+        "recent_votes": [
+          {
+            "skill": "front",
+            "stamp_s": 1794915299.2631009,
+            "package_count": 1
+          },
+          {
+            "skill": "normal",
+            "stamp_s": 1794915300.2642822,
+            "package_count": 1
+          },
+          {
+            "skill": "front",
+            "stamp_s": 1794915301.2654889,
+            "package_count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Replay saved accepted vote stream only; not a live camera/model/robot test",
+  "revision_note": "User requested valid non-confirmation treated as non-multi; first mixed normal/front window now cancels before later front streak."
+}

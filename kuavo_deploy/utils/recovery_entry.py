@@ -78,9 +78,12 @@ def move_right_arm(reference, config, read_arm, send_checked, check, wait, clock
     """
     _, actual = read_arm()
     actual = joints(actual, 14)
-    left = (joints(previous_command, 14) if previous_command is not None else actual)[:7]
+    previous = joints(previous_command, 14) if previous_command is not None else actual
+    if max(abs(a-b) for a,b in zip(previous, actual)) > config['left_hold_tolerance']:
+        raise RuntimeError('Interpolation entry tracking error exceeds hold tolerance')
+    left = previous[:7]
     target = joints(reference['right_target'], 7)
-    start, target, count, duration = smooth_plan(actual[7:], target, config['duration'],
+    start, target, count, duration = smooth_plan(previous[7:], target, config['duration'],
         config['rate_hz'], config['max_velocity'], config['max_acceleration'])
     emit('right_arm_entry_started', reference=reference, left_hold=left, right_start=start,
          duration_seconds=duration, steps=count, max_velocity=config['max_velocity'],

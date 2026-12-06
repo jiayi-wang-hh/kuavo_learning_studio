@@ -78,8 +78,8 @@ class FreshnessTests(unittest.TestCase):
 
 class OutputTests(unittest.TestCase):
     def test_revised_task_semantics_apply_with_or_without_vla(self):
-        self.assertEqual(select_prompt(camera_only=True).name, 'package_front_edge_tolerant_v4.json')
-        self.assertEqual(select_prompt(camera_only=False).name, 'package_front_edge_tolerant_v4.json')
+        self.assertEqual(select_prompt(camera_only=True).name, 'v11_side_table_example.json')
+        self.assertEqual(select_prompt(camera_only=False).name, 'v11_side_table_example.json')
         explicit = Path('/tmp/custom-prompt.json')
         self.assertEqual(select_prompt(explicit, True), explicit)
 
@@ -98,8 +98,8 @@ class OutputTests(unittest.TestCase):
 
     def test_minor_overhang_is_not_an_automatic_recovery_condition(self):
         config = json.loads(select_prompt(camera_only=True).read_text())
-        self.assertIn('Crossing the platform edge is NOT sufficient', config['skill_prompt'])
-        self.assertIn('explicitly labels the following as NORMAL', config['skill_prompt'])
+        self.assertIn('only a corner, tip, or lower edge slightly overhangs', config['skill_prompt'])
+        self.assertIn('remains normal', config['skill_prompt'])
         self.assertFalse(any(e['sent_to_model'] for e in config['reference_examples']))
 
     def test_strict_binary_contract(self):
@@ -132,6 +132,44 @@ class OutputTests(unittest.TestCase):
             with Image.open(row["input_image"]) as saved:
                 self.assertEqual(saved.size, (640, 362))
                 self.assertEqual(saved.getpixel((0, 0)), (220, 30, 80))
+
+    def test_handover_ready_is_independent_same_rgb_and_invalid_is_unavailable(self):
+        from io import BytesIO
+        from PIL import Image
+        source=BytesIO();Image.new('RGB',(848,480),(50,90,110)).save(source,format='PNG')
+        for result in ('Y','N','Y\n','N\n',' Y ','Y because ready','```Y```','invalid'):
+            calls=[]
+            class Adapter:
+                def generate_raw(self,image,prompt,**kw):
+                    kw['before_generate']();calls.append((id(image),image.tobytes()))
+                    return ('fallen' if len(calls)==1 else result),{}
+            with TemporaryDirectory() as tmp:
+                root=Path(tmp);(root/'images').mkdir()
+                row=classify(Adapter(),packet(data=source.getvalue()),'failure',root,640,
+                             lambda p:None,lambda:100.2,['normal','fallen'],handover_prompt='ready')
+                self.assertEqual(calls[0],calls[1])
+                self.assertEqual(row['parsed'],{'skill':'fallen'})
+                if result.strip() in ('Y','N'):self.assertIs(row['handover_ready'],result.strip()=='Y')
+                else:self.assertNotIn('handover_ready',row);self.assertIn('handover_error',row)
+
+    def test_auxiliary_count_uses_same_rgb_and_invalid_is_not_zero(self):
+        from io import BytesIO
+        from PIL import Image
+        source=BytesIO();Image.new('RGB',(848,480),(50,90,110)).save(source,format='PNG')
+        for count in ['2','invalid']:
+            calls=[]
+            class Adapter:
+                def generate_raw(self,image,prompt,**kw):
+                    kw['before_generate']();calls.append((id(image),image.tobytes()))
+                    return ('multi' if len(calls)==1 else count),{}
+            with TemporaryDirectory() as tmp:
+                root=Path(tmp);(root/'images').mkdir()
+                row=classify(Adapter(),packet(data=source.getvalue()),'four',root,640,
+                             lambda p:None,lambda:100.2,['normal','front','multi','right'],'count')
+                self.assertEqual(calls[0],calls[1])
+                self.assertEqual(row['parsed'],{'skill':'multi'})
+                if count=='2':self.assertEqual(row['package_count'],2)
+                else:self.assertNotIn('package_count',row);self.assertIn('count_error',row)
 
     def test_vla_log_is_observed_without_replaying_old_activity(self):
         with TemporaryDirectory() as tmp:

@@ -1,0 +1,45 @@
+{
+  "definition_version": "v13_multi_boundaries",
+  "skill_prompt": "Inspect ONE CURRENT RGB image of a Kuavo package-sorting workspace. Classify the CURRENT parcel placement as normal, front, multi, or right. These labels select existing skills; they do not certify that a skill has completed.\nALL THREE FAILURE LABELS ARE RELATIVE TO THE SAME RAISED YELLOW SORTING PLATFORM. First locate that physical platform in THIS image and identify its top surface, robot-facing near/front edge and physical right edge. Then locate the left supply area and right collection basket separately. multi concerns occupancy ON its top; front concerns the lower body-side area immediately beyond its near edge; right concerns the adjacent white tabletop immediately beyond its right edge. Image-left/image-right/image-bottom and the total number of parcels anywhere in the workspace do not define a failure. A parcel in a distant region is not front/right merely because it lies outside the platform. Do not count the left supply pile or basket contents as platform occupancy. If the platform-relative relation cannot be established visually, do not invent it. Re-identify these regions independently in every image. Do not use fixed pixels, an old ROI, the image bottom, yellow tape, or the white table edge as the platform edge. Inspect entire colored parcel bodies, not just shipping labels.\nmulti: Determine how many DISTINCT parcel bodies are resting on the yellow platform TOP. First group each parcel's colored fabric, white label, folds and partly occluded portions into ONE physical body. A black palm or fingers dividing a silhouette does not split one parcel into two. Next look for a separate body indicated by its own outline, padded envelope border, sealed edge, or a visible overlap boundary against another parcel. Two parcels can be the SAME color and can overlap; neither needs to be fully visible. Select multi only when at least two such bodies actually rest together on the platform. Do not count the left supply pile or right basket. A clearly lifted/carried parcel is excluded, but touching, covering or attempting to grasp a parcel does not establish lifting. Do not infer a fully hidden second parcel.\nfront: Relative to the identified yellow platform, a parcel's main body or ordinary grasp region has clearly slipped into the LOWER robot-facing area immediately beyond that platform's physical near/front edge. It is not simply any parcel nearer the image bottom or anywhere on the front half of the table. It needs to be lifted back onto the platform. A rear portion may still be supported. Floor contact or witnessing a fall is not required. A parcel mostly flat on the platform with its main body and ordinary grasp area still on top remains normal when only a corner, tip, or lower edge slightly overhangs. Apply this tolerance to blue mailers and pink envelopes.\nright: A parcel has been displaced to the WHITE TABLE immediately beside the physical RIGHT SIDE of the raised yellow platform, outside the collection basket. The key positive example is a pink padded envelope lying lengthwise alongside that right side: the yellow platform top is mostly empty or visible to its left, while the envelope body lies on the lower white tabletop to its right. This is right even when the envelope touches the platform, leans against its vertical side, or has a narrow strip overlapping its top. No visible gap is required. The same rule applies to blue mailers. A hand approaching, touching or covering it does not restore its placement; exclude it only if visibly lifted and carried. Distinguish this from normal: the parcel BODY lies ON the yellow TOP, and only a small corner or tip extends outside. Basket contents, the supply pile, distant parcels and parcels in front of the platform do not establish right.\nnormal: No defined failure placement is clearly visible. This includes a single parcel in an ordinary platform-top placement, tolerated minor overhang, parcels in the left supply area or inside the right basket, and an empty platform without a misplaced front/right parcel.\nIf multiple failures are clearly present, use the deterministic priority multi, then front, then right: clear excess platform occupancy before returning displaced parcels. This is a routing convention, not a claim of collision-free planning. Do not invent an invisible second parcel or a hidden fall. Robot motion, human presence, and whether VLA is running do not determine the label. Occlusion alone is not evidence of failure. A hand merely approaching or touching a displaced parcel does not restore its placement.\nReturn exactly ONE token from: normal, front, multi, right. No JSON, explanation, reasoning, punctuation, coordinates, markdown, or other text.",
+  "output_labels": [
+    "normal",
+    "front",
+    "multi",
+    "right"
+  ],
+  "output_contract": "one_token",
+  "failure_priority": [
+    "multi",
+    "front",
+    "right"
+  ],
+  "geometry_mode": "per_frame_platform_top_near_edge_right_edge_visual_relocalization",
+  "input_contract": "One current RGB frame only; no reference images sent.",
+  "limitations": "Single RGB main-body support judgments can be ambiguous under occlusion. No numerical overlap threshold or reachability claim. Right semantics revised from v9: small residual platform contact is allowed; review old labels/metrics before reuse. No model accuracy evaluation performed.",
+  "reference_examples": [],
+  "audit_counterexample": {
+    "session": "outputs/skill_demo/20261109T152129_315766Z",
+    "completed_at_utc": [
+      "2026-11-09T15:21:46.399722+00:00",
+      "2026-11-09T15:21:47.414906+00:00",
+      "2026-11-09T15:21:48.418753+00:00"
+    ],
+    "operator_label": "normal",
+    "observed_issue": "One blue parcel on the platform; multi starts during right-hand contact/occlusion. Model-internal counting error is not observable.",
+    "sent_to_model": false
+  },
+  "platform_relative_regions": {
+    "multi": "two or more independent parcels resting on the identified platform top",
+    "front": "main body slipped below and immediately beyond the identified near/front edge",
+    "right": "main body on adjacent right white tabletop; corner/edge on platform top or contact with platform side allowed"
+  },
+  "prompt_revision": {
+    "parent": "package_three_recoveries_support_surface_v9.json",
+    "changes": [
+      "right depends on MAIN BODY support: white tabletop positive even when a corner/edge remains on yellow top; body on yellow top with slight protrusion remains normal"
+    ],
+    "evaluation": "Operator-defined revision; no model accuracy evaluation performed."
+  },
+  "experiment_only": true,
+  "notes": "Only multi-related paragraphs replaced relative to v11_side_table_example. Development set; not deployed."
+}

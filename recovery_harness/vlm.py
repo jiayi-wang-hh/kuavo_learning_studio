@@ -160,7 +160,7 @@ class Qwen35SingleFrameAdapter(QwenVLMAdapter):
                          quantization="nf4" if precision == "nf4" else None)
 
     def generate_raw(self, image, prompt: str, *, max_new_tokens: int = 24,
-                     before_generate=None) -> tuple[str, dict]:
+                     before_generate=None, allowed_labels=None) -> tuple[str, dict]:
         start = time.perf_counter()
         content = [{"type": "text", "text": prompt}, {"type": "image", "image": image}]
         text = self.processor.apply_chat_template(
@@ -173,9 +173,16 @@ class Qwen35SingleFrameAdapter(QwenVLMAdapter):
         self._synchronize_model_devices()
         if before_generate is not None:
             before_generate()
+        generation_options = {}
+        if allowed_labels is not None:
+            from vlm_test.skill_labels import one_token_ids
+            label_ids = one_token_ids(self.processor.tokenizer, allowed_labels)
+            max_new_tokens = 1
+            generation_options['prefix_allowed_tokens_fn'] = lambda batch_id, input_ids: label_ids
         generation_start = time.perf_counter()
         with self._torch.inference_mode():
-            output = self.model.generate(**inputs, do_sample=False, max_new_tokens=max_new_tokens)
+            output = self.model.generate(**inputs, do_sample=False, max_new_tokens=max_new_tokens,
+                                         **generation_options)
         self._synchronize_model_devices()
         generation_seconds = time.perf_counter() - generation_start
         generated = output[:, inputs["input_ids"].shape[1]:]

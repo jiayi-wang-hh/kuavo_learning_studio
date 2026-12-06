@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "skill": "right",
+  "status": "visually_reviewed_preparation_frames",
+  "reviewer": "Codex visual inspection of paired head/wrist contact sheets",
+  "evidence": "/home/kuavo/jiayi/kuavo_learning_studio/report/assets/precontact_entry/right_review.jpg",
+  "evidence_sha256": "e6f8b9a31117a999b65fb0276896f8c4cf61c54971cd842884676b702465b17f",
+  "scope": "Only the listed 8 preparation frames were reviewed. No full episode contact annotation, force/contact measurement, or collision certification.",
+  "sources": [
+    {
+      "path": "/media/data/training_data/task3_package_pick_and_place_failure_lerobot/package_on_right_side/lerobot/data/chunk-000/file-000.parquet",
+      "sha256": "e5a400dcb94944bb17c0f39683518e306c96f1ab7accc5b6252bbf9b7a947638"
+    }
+  ],
+  "frames": [
+    {
+      "id": "A",
+      "episode": 15,
+      "frame": 21,
+      "accepted": true,
+      "target_sha256": "e883d916bc462de512da33ad865cd619659ad4e46d6062aa495b5230de2b6664",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "B",
+      "episode": 6,
+      "frame": 14,
+      "accepted": true,
+      "target_sha256": "21246aebb1783309a5b016b75a732090ba16492d1cda7b0568e19302aabdacd8",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "C",
+      "episode": 23,
+      "frame": 46,
+      "accepted": true,
+      "target_sha256": "75db292c6794428f0bc95c0b4b01d2f5a9d919a8aa9cf072868bac9cc9c721b5",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "D",
+      "episode": 29,
+      "frame": 35,
+      "accepted": true,
+      "target_sha256": "096bb9b760a64456fc7cea886e0ad7ec62127516c8d7bf36a5d1cca2a77f11f9",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "E",
+      "episode": 16,
+      "frame": 28,
+      "accepted": true,
+      "target_sha256": "70f099eddeed145615119e3b266b5899877628d62a095145f57a22ed240406dd",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "F",
+      "episode": 26,
+      "frame": 34,
+      "accepted": true,
+      "target_sha256": "2603731eb4892a8d17e6642dace3f84e43015d8e1c58f438a93cb97e460cac30",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "G",
+      "episode": 22,
+      "frame": 23,
+      "accepted": true,
+      "target_sha256": "5a2281f4f41c51d2c0661146631b8ee3a73267c5ddf0f8b7f3e9d08764fbaed4",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    },
+    {
+      "id": "H",
+      "episode": 20,
+      "frame": 23,
+      "accepted": true,
+      "target_sha256": "d6e810216c75ffed25ac337fb4d414ab0e45cb5e9bbe537bf0a83c2468b306df",
+      "note": "Selected earlier preparation frame where needed after head/wrist review; open hand, no evident grasp/carry. Still images do not establish exact first-contact time or metric clearance."
+    }
+  ]
+}

@@ -1,18 +1,34 @@
-# Orchestration config, separate from the existing deployment env/inference YAML.
+# Four-skill orchestration. Both persistent services must be restarted once after upgrading.
 server_config: configs/server/lingbot_package_skills.yaml
-normal_profile: package_normal
-recovery_profile: package_recovery
+skill_profiles:
+  normal: package_normal
+  front: package_front
+  multi: package_multi
+  right: package_right
+recovery_skills:
+  front:
+    arm: left
+    use_right_arm_entry: false
+    instruction: Pick up the package from the near side of the sorting platform with the left hand and place it back onto the sorting platform.
+  multi:
+    arm: left
+    use_right_arm_entry: false
+    instruction: Pick up the parcel on the left side and put it in the left area.
+  right:
+    arm: right
+    use_right_arm_entry: false
+    instruction: Pick up the parcel on the right side and put it on the yellow middle plattform.
 vla_gpu: "1"
-vlm_gpu: "0"
+vlm_gpu: "1"
 skill_service_manifest: outputs/skill_servers/current.json # Start python -m vlm_test.skill_service first.
 vlm_python: /home/kuavo/miniforge3/envs/qwen35/bin/python
-vlm_prompt: vlm_test/prompts/package_front_edge_tolerant_v4.json
+vlm_prompt: vlm_test/prompts/v11_side_table_example.json
 vlm_model: /media/data/jiayi/hf_model/Qwen3.5-9B
-vlm_precision: nf4
+vlm_precision: bf16  # nf4
 qwen_service_url: http://127.0.0.1:5560 # Start python -m vlm_test.qwen_service first; empty string restores per-run loading.
 
-recovery_hits: 3             # Different, fresh input frames; never count repeated polls.
-normal_hits: 3               # Required again after recovery has stopped and settled.
+recovery_hits: 3             # Front: consecutive. Multi/right: 2 of latest 3 accepted distinct frames.
+normal_hits: 3               # Legacy/held tasks; unified package rule needs 3 valid frames, no failure majority => normal.
 max_vote_gap_seconds: 2.5    # No vote accumulation across long missing-result gaps.
 max_vlm_result_age: 1.5
 max_observation_age: 0.5
@@ -27,7 +43,7 @@ settle_max_joint_velocity: 0.05 # Radians/s.
 recovery_timeout: 180.0       # Maximum Recovery execution time; independent of VLM verification waits.
 verify_timeout: 60.0         # Stable-scene verification while no new actions are submitted.
 minimum_recovery_seconds: 2.0
-max_recoveries: 3
+max_recoveries: 3000000000
 demo_timeout: 600.0
 left_release_threshold: 0.15 # qiangnao 1-DOF feedback normalized /100; 0=open, 1=closed.
 release_stable_seconds: 0.5
@@ -36,7 +52,7 @@ left_grasp_feedback_threshold: 0.25 # Initial configurable proxy; not calibrated
 grasp_stable_seconds: 0.3
 
 recovery_right_arm_entry:
-  enabled: true
+  enabled: false
   bag_path: /media/data/training_data/task3_package_pick_and_place_failure/package_below_target_zone/vr_record_2026-10-22-12-10-32.bag
   duration: 3.0             # Minimum duration; enlarged automatically for derivative bounds.
   rate_hz: 100
@@ -48,4 +64,124 @@ recovery_right_arm_entry:
   stable_seconds: 0.5
 
 normal_instruction: Pick parcels from left and place them in the middle platform for weighting, then place them in the right basket
-recovery_instruction: Pick up the package from the near side of the sorting platform with the left hand and place it back onto the sorting platform.
+
+# All Recovery successful exits require this attempt's open -> stable closed -> stable open cycle.
+# front/multi: left hand; right: right hand. Fresh scene verification is also required.
+# Gripper phase thresholds shared across hands; legacy left_* keys remain for old configs.
+grasp_command_threshold: 0.5
+grasp_feedback_threshold: 0.25
+release_threshold: 0.15
+
+# Multi/right select independent left/right stationary targets from this run.
+# Both entry and exit interpolate directly; no historical trajectory replay.
+vlm_after_a2:
+  enabled: false # No Normal-cycle/A2 gating; fresh scene votes are eligible from startup.
+
+# No external pose catalog.
+# Front follows its existing path. No history means no rollback target.
+task_anchor:
+  enabled: true
+  progress_log: outputs/progress_monitor/package_normal.jsonl
+  bag_initial_final_tolerance: 0.06 # Final combined pose only; per-arm arrival remains 0.04 rad.
+  motion_vlm_loss_timeout: 3.0 # Interpolation only: accepted-result update gap; does not extend classification validity.
+  history_seconds: 90.0
+  max_progress_age: 3.5 # Probe runs per action chunk, not per camera frame.
+  confidence: 0.7
+  candidate_seconds: 0.3
+  max_sample_gap: 0.3
+  candidate_speed: 0.05
+  stationary_delta: 0.015
+  motion_speed: 0.10
+  open_threshold: 0.15
+  pose_tolerance: 0.08
+  max_transition_delta: 2.0 # rad per joint for the whole direct interpolation, not a replay segment.
+  resume_timeout: 12.0
+  resume_hits: 2 # Distinct new prefix observations, never repeated cached actions.
+  skills:
+    front:
+      arm: left
+      resume_processes: [P2a, P3]
+    multi:
+      arm: left
+      resume_processes: [P2a, P3]
+    right:
+      arm: right
+      resume_processes: [P2a, P3]
+  motion:
+    duration: 1.0
+    rate_hz: 100
+    max_velocity: 0.40
+    max_acceleration: 0.8
+    arrival_tolerance: 0.05
+    left_hold_tolerance: 0.10 # Held arm, whichever side is not moving.
+    arrival_timeout: 30.0
+    stable_seconds: 0.5
+
+# Entry modes: approach_center (active fixed distribution representative), visual_precontact, bag_initial, anchor.
+# Baseline resumes Normal from current observations, with no anchor return or P2a/P3 constraint.
+# recovery_entry_mode: anchor
+recovery_entry_mode: approach_center
+recovery_initial_bags:
+  front: /media/data/training_data/task3_package_pick_and_place_failure/package_below_target_zone/vr_record_2026-10-22-12-14-30.bag
+  multi: /media/data/training_data/task3_package_pick_and_place_failure/two_packages/vr_record_2026-11-06-13-59-46.bag
+  right: /media/data/training_data/task3_package_pick_and_place_failure/package_on_right_side/vr_record_2026-11-06-14-43-25.bag
+
+# Multi uses a three-second post-release normal-scene grace; historical pose references are disabled.
+multi_exit_delay_seconds: 3.0 # After valid release + stable normal.
+multi_return_to_entry: false
+multi_return_to_bag_last: false
+multi_normal_handoff_reference: configs/deploy/package_multi_normal_handoff.json # Left empty, right just moving forward; no obstacle avoidance.
+multi_completion:
+  enabled: false # Historical endpoint references retained for audit, not a current exit gate.
+  autonomous_withdrawal_seconds: 5.0 # After release + stable normal; then controller completes withdrawal.
+  reference_path: configs/deploy/package_multi_completion.json
+  pose_tolerance: 0.10 # rad per left-arm joint, nearest audited demonstration endpoint.
+  stable_seconds: 0.5
+  stationary_delta: 0.025
+  max_speed: 0.05
+  max_sample_gap: 0.3
+  open_threshold: 0.15
+
+# Explicitly release both hands after a confirmed abnormal scene, before entry motion.
+pre_recovery_release:
+  enabled: true
+  timeout: 5.0
+  stable_seconds: 0.3
+  open_threshold: 0.15
+  arm_drift_tolerance: 0.10
+
+# Dataset-derived measured candidates; VLM chooses a projected A-H entry, no mean fallback.
+precontact_entry:
+  require_visual_review: true
+  camera_file: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/camera.json
+  urdf: /home/kuavo/jiayi/kuavo-ros-opensource/src/kuavo_assets/models/biped_s49/urdf/biped_s49.urdf
+  selection_timeout: 10.0
+  max_selection_image_age: 3.0
+  banks:
+    front: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/front.json
+    multi: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/multi.json
+    right: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/right.json
+
+# Fixed measured representatives nearest each task's episode-balanced approach mean.
+approach_center_references:
+  front: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/approach_entry/front.json
+  multi: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/approach_entry/multi.json
+  right: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/approach_entry/right.json
+
+# Guard multi trigger and no-grasp execution; entry keeps the confirmed Skill.
+transition_safety:
+  enabled: true
+  scene_timeout: 12.0
+  multi_open_stable_seconds: 0.5
+  cancel_no_target_after_seconds: 15.0
+  no_grasp_timeout_seconds: 30.0
+
+# Auxiliary same-frame count + stopped dual-evidence confirmation for multi.
+multi_confirmation:
+  enabled: true
+  count_prompt: vlm_test/prompts/package_count_short.json
+
+# One scene rule for entry, completion and handoff: 2 of 3, otherwise normal.
+failure_policy:
+  enabled: true
+  same_failure_retries: 1

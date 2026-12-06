@@ -1,0 +1,610 @@
+{
+  "schema": 1,
+  "skill": "fallen",
+  "unit": "radians",
+  "dataset": "/media/data/training_data/task4-a_bottle_handover_failure/backup/lerobot",
+  "phase_range": [
+    0.55,
+    0.75
+  ],
+  "stage": "first_pregrasp_approach_before_command_closure",
+  "episode_count": 19,
+  "sample_count": 205,
+  "method": "Right-arm cumulative joint-arc phase before first right command/feedback >0.15; coordinatewise median of 19 equally weighted episode medians; nearest actual 14-joint sample in same phase range.",
+  "median": [
+    0.07777770608663559,
+    0.13960447907447815,
+    -0.23510977625846863,
+    -2.08323872089386,
+    0.28751324117183685,
+    0.046600401401519775,
+    0.3689183294773102,
+    -0.32538074254989624,
+    -0.10374515503644943,
+    0.0869099572300911,
+    -1.581774652004242,
+    0.6698101460933685,
+    0.31735776364803314,
+    0.5836687684059143
+  ],
+  "target": [
+    0.07739915698766708,
+    0.13998597860336304,
+    -0.23510943353176117,
+    -2.0809502601623535,
+    0.28751519322395325,
+    0.047715671360492706,
+    0.3689207434654236,
+    -0.3282927870750427,
+    -0.06597921997308731,
+    0.10654949396848679,
+    -1.5991288423538208,
+    0.8664643168449402,
+    0.3478500545024872,
+    0.5417506694793701
+  ],
+  "representative": {
+    "episode": 0,
+    "frame": 51,
+    "timestamp": 5.099999904632568,
+    "approach_phase": 0.6434729921561929
+  },
+  "first_closure_frame": 84,
+  "seconds_before_closure": 3.3,
+  "gripper_feedback": [
+    0.0,
+    0.0
+  ],
+  "gripper_command": [
+    0.0,
+    0.0
+  ],
+  "median_to_target_l2_rad": 0.20853816102655745,
+  "median_to_target_max_joint_rad": 0.19665417075157166,
+  "target_left_xyz_m": [
+    0.3654542289724586,
+    0.18026117138229364,
+    0.23235152986820798
+  ],
+  "target_right_xyz_m": [
+    0.4977520653574474,
+    -0.28883236582111177,
+    0.16097408647860598
+  ],
+  "episode_pose_distance_to_median_quantiles_rad": [
+    0.19438449824434462,
+    0.26260150113093156,
+    0.4394992094746833,
+    0.5661009167474574,
+    0.6679726072290728,
+    0.8194543215214909
+  ],
+  "episode_ee_distance_to_coordinate_median_quantiles_m": [
+    0.015985766721084475,
+    0.04512229505658562,
+    0.06354545195213854,
+    0.08594421573425122,
+    0.09947435064480165,
+    0.16377627381136683
+  ],
+  "episode_right_ee_distance_to_target_quantiles_m": [
+    0.013249857173577136,
+    0.04590127745786288,
+    0.0655599324661873,
+    0.08676625860920598,
+    0.09811405740585127,
+    0.169701855194234
+  ],
+  "episode_summaries": [
+    {
+      "episode": 0,
+      "frames": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "right_xyz_m": [
+        0.506263836819527,
+        -0.29746237583623447,
+        0.16632491714649322
+      ],
+      "distance_to_target_m": 0.013249857173577136,
+      "start_frame": 12,
+      "preclose_frame": 83,
+      "closing_frame": 84,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 1,
+      "frames": [
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "right_xyz_m": [
+        0.4846973053141818,
+        -0.38490367325809577,
+        0.1606182783026003
+      ],
+      "distance_to_target_m": 0.09695488369286435,
+      "start_frame": 23,
+      "preclose_frame": 101,
+      "closing_frame": 102,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 2,
+      "frames": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "right_xyz_m": [
+        0.5132251716894872,
+        -0.35167808527174144,
+        0.12884153761289577
+      ],
+      "distance_to_target_m": 0.07225996242344107,
+      "start_frame": 15,
+      "preclose_frame": 89,
+      "closing_frame": 90,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 3,
+      "frames": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "right_xyz_m": [
+        0.35754631864461195,
+        -0.38436982555501886,
+        0.15727786778200958
+      ],
+      "distance_to_target_m": 0.169701855194234,
+      "start_frame": 23,
+      "preclose_frame": 109,
+      "closing_frame": 110,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 4,
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "right_xyz_m": [
+        0.5614908140603008,
+        -0.29090008812074825,
+        0.15717003357885695
+      ],
+      "distance_to_target_m": 0.06388563516298473,
+      "start_frame": 18,
+      "preclose_frame": 88,
+      "closing_frame": 89,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 5,
+      "frames": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "right_xyz_m": [
+        0.5002250255975709,
+        -0.3538226104577048,
+        0.16923588499331205
+      ],
+      "distance_to_target_m": 0.0655599324661873,
+      "start_frame": 21,
+      "preclose_frame": 66,
+      "closing_frame": 67,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 6,
+      "frames": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "right_xyz_m": [
+        0.4905587482796222,
+        -0.25121767541924384,
+        0.16740509785009502
+      ],
+      "distance_to_target_m": 0.03883254629651176,
+      "start_frame": 18,
+      "preclose_frame": 75,
+      "closing_frame": 76,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 7,
+      "frames": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "right_xyz_m": [
+        0.5347953726350402,
+        -0.2342595789380761,
+        0.16962524134661527
+      ],
+      "distance_to_target_m": 0.06652246359534249,
+      "start_frame": 18,
+      "preclose_frame": 71,
+      "closing_frame": 72,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 8,
+      "frames": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "right_xyz_m": [
+        0.5245301848980596,
+        -0.24503936855419084,
+        0.1857251603283075
+      ],
+      "distance_to_target_m": 0.05698692790864618,
+      "start_frame": 15,
+      "preclose_frame": 70,
+      "closing_frame": 71,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 9,
+      "frames": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "right_xyz_m": [
+        0.5169000136368924,
+        -0.3619238162892292,
+        0.18452378153090485
+      ],
+      "distance_to_target_m": 0.07914285938669284,
+      "start_frame": 13,
+      "preclose_frame": 62,
+      "closing_frame": 63,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 10,
+      "frames": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "right_xyz_m": [
+        0.49169435758406854,
+        -0.27316015417371825,
+        0.16552638208293652
+      ],
+      "distance_to_target_m": 0.017407970492207277,
+      "start_frame": 7,
+      "preclose_frame": 78,
+      "closing_frame": 79,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 11,
+      "frames": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "right_xyz_m": [
+        0.5132279274657,
+        -0.24770426819924263,
+        0.16900852715341214
+      ],
+      "distance_to_target_m": 0.044671858691402416,
+      "start_frame": 11,
+      "preclose_frame": 72,
+      "closing_frame": 73,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 12,
+      "frames": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "right_xyz_m": [
+        0.48106781881172644,
+        -0.19256751807191919,
+        0.16160138612242841
+      ],
+      "distance_to_target_m": 0.09770198820810543,
+      "start_frame": 17,
+      "preclose_frame": 59,
+      "closing_frame": 60,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 13,
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "right_xyz_m": [
+        0.446512884057559,
+        -0.2475509668601448,
+        0.17356440673798884
+      ],
+      "distance_to_target_m": 0.06699346061139987,
+      "start_frame": 13,
+      "preclose_frame": 68,
+      "closing_frame": 69,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 14,
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "right_xyz_m": [
+        0.4175292153177298,
+        -0.2413650544129069,
+        0.12542592191864022
+      ],
+      "distance_to_target_m": 0.09976233419683465,
+      "start_frame": 12,
+      "preclose_frame": 67,
+      "closing_frame": 68,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 15,
+      "frames": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "right_xyz_m": [
+        0.4835265116391321,
+        -0.33057928488005256,
+        0.177591273276708
+      ],
+      "distance_to_target_m": 0.04713069622432334,
+      "start_frame": 4,
+      "preclose_frame": 47,
+      "closing_frame": 48,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 16,
+      "frames": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "right_xyz_m": [
+        0.4555998052577185,
+        -0.2781761474272543,
+        0.16678469144726982
+      ],
+      "distance_to_target_m": 0.04386491937841271,
+      "start_frame": 2,
+      "preclose_frame": 48,
+      "closing_frame": 49,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 17,
+      "frames": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "right_xyz_m": [
+        0.48110254806750463,
+        -0.3221323661172867,
+        0.20562298759665681
+      ],
+      "distance_to_target_m": 0.05813450624855117,
+      "start_frame": 10,
+      "preclose_frame": 72,
+      "closing_frame": 73,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    },
+    {
+      "episode": 18,
+      "frames": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "right_xyz_m": [
+        0.5840684953457593,
+        -0.31512393375221415,
+        0.13326786199048613
+      ],
+      "distance_to_target_m": 0.09438965783171911,
+      "start_frame": 3,
+      "preclose_frame": 18,
+      "closing_frame": 19,
+      "boundary_source": "first right command or feedback >0.15; conservative earliest boundary"
+    }
+  ],
+  "source": {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure/backup/lerobot/data/chunk-000/file-000.parquet",
+    "sha256": "cacae24c83e342619fc9b291d55740f99267f58f75006cbb9ab6379bc0767e8a"
+  },
+  "review_status": "offline_candidate_only_not_deployed",
+  "limitations": "Approach phase is cumulative joint arc, not measured bottle distance. All19 retained. Distribution is narrower than previous late candidate but still not a universal aligned grasp pose. No collision/path or policy validation.",
+  "right_ee_coordinate_median_m": [
+    0.49169435758406854,
+    -0.29090008812074825,
+    0.16678469144726982
+  ],
+  "right_ee_target_distance_to_coordinate_median_m": 0.008644907696322144,
+  "selection": "All19 equally weighted; same joint+FK median-radius normalized score as previous late candidate, within stated phase_range. Choose earlier55-75% as compromise retaining forward approach with lower median and90th-percentile position spread than85-95%.",
+  "selection_score": 0.2436488223873252,
+  "joint_scale_rad": 0.4394992094746833,
+  "position_scale_m": 0.06354545195213854,
+  "review": {
+    "kind": "offline candidate; exact measured state and commanded/measured hands verified; image audit files generated; no robot/model execution",
+    "target_sha256": "eb7236fb7b77be02152a19e86007036442a0e2d74513a617903fa693f17432f3"
+  }
+}

@@ -1,6 +1,8 @@
 # Package Sorting 自动技能 Demo
 
-> 当前完整操作流程见 [VLM + VLA Pipeline](../../docs/PACKAGE_SORTING_VLM_VLA_PIPELINE.md)，已核对至2026-11-04，包括右臂入口与常驻服务。当前默认 VLA GPU为1，Recovery checkpoint为global_step_39620；参数以配置和完整文档为准。
+> 2026-11-09更新：当前默认 normal/front/multi/right 单token四分类、四个常驻VLA服务。升级后需重启Qwen与skill_service一次。完整当前流程见 [Pipeline](../../report/13_PACKAGE_SORTING_VLM_VLA_PIPELINE.md)。下文二分类/双技能内容保留作历史操作参考；新流程以完整文档为准。
+
+> 当前完整操作流程见 [VLM + VLA Pipeline](../../report/13_PACKAGE_SORTING_VLM_VLA_PIPELINE.md)，已核对至2026-11-04，包括右臂入口与常驻服务。当前默认 VLA GPU为1，Recovery checkpoint为global_step_39620；参数以配置和完整文档为准。
 
 Normal 与 Recovery 共用 `configs/deploy/deploy_lingbot_package.yaml` 的相机、机器人环境和控制流程。技能配置位于 `configs/server/lingbot_package_skills.yaml`，分别指定 checkpoint、对应训练 YAML 和各自的 norm stats。切换不会调用 `env.reset()`，不修改权重、动作或 SafetySupervisor。
 
@@ -86,3 +88,23 @@ python kuavo_deploy/src/scripts/script_skill_demo.py --config configs/deploy/dep
 开发检查与操作者实机实验应分别看待：纯逻辑单元测试、preflight不证明任务成功；历史实机会话有实际切换与多种退出记录，具体结果以对应会话日志/图像为准。
 
 传图与输入存档使用 PNG 无压缩模式，以减少 CPU 压缩耗时，像素和分辨率不变，图片文件会变大。时效仍为输入 0.5 秒、结果 1.5 秒；未通过时效检查的结果始终拒绝。修改后的 Monitor/客户端在下一次 Demo 生效，独立 Qwen 服务无需重载。
+
+### 当前入口：approach_center（2026-11-13）
+
+默认从三个Recovery全部示教的approach中段分布选取中心附近的实测双臂姿态作为固定入口；不进行在线A-H视觉选择。完整方法、110条episode统计、审核图及限制见 [report/19_APPROACH_CENTER_ENTRY.md](../../report/19_APPROACH_CENTER_ENTRY.md)。重新启动Demo生效，无需因入口变化重载常驻模型。multi退出仍按部署go_bag_path最后命令返回。
+
+2026-11-16：当前启用切换前后场景确认、multi张手新帧保护及无抓取取消/超时。新增取消不同于恢复成功；完整规则和配置见 [report/21_TRANSITION_GUARDS_20261116.md](../../report/21_TRANSITION_GUARDS_20261116.md)。
+
+### 单个 checkpoint 重载（2026-11-16）
+
+新版 `vlm_test.skill_service` 在 ready 后支持外部终端请求单个 Skill 重载：
+
+```bash
+/home/kuavo/miniforge3/envs/lingbotvla/bin/python -m vlm_test.skill_service --reload multi
+```
+
+先退出 Demo（菜单9的执行进程），修改 `configs/server/lingbot_package_skills.yaml` 中对应 Skill 的 `args`，再发送请求。管理器只终止所选服务的进程组，以原 GPU 和 token 重启；其他模型保留。只调用 metadata 检查加载结果，不请求动作，不启动 ROS。成功后更新 manifest；读取配置的 Demo 应重新启动。
+
+若 Demo 持有 client.lock，则拒绝重载，不关闭任何进程。加载中暂时撤下 manifest，防止新 Demo 接入不完整服务组。加载失败时停止失败的替换进程、保留其他 Skill，manifest 不恢复，须查看管理器日志后处理。
+
+旧管理器进程不具备重载接口：修改文件无法热更新已运行的 Python。第一次升级仍需退出旧服务组并重新启动一次，之后可用上述单个 Skill 重载命令。旧管理器收到新命令会明确拒绝，不 kill 进程。当前配置 multi execution_horizon=16，其他 Skill=25。

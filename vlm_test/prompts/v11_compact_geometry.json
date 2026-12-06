@@ -1,0 +1,45 @@
+{
+  "definition_version": "v11_compact_geometry",
+  "skill_prompt": "Inspect one current RGB image of the Kuavo package-sorting table. Return exactly one word: normal, front, multi, or right.\nLocate the raised yellow platform, its flat TOP, physical front edge facing the robot, and physical RIGHT SIDE. Re-locate in this image; never use fixed coordinates, old ROI, tape, or image borders. Black fingers and silver arms are robot parts, not parcels. Pink padded envelopes and blue mailers are parcels; shipping labels and folds are parts of one parcel.\nMULTI: two or more distinct parcel bodies actually resting on the yellow platform TOP. Count neither the left supply pile nor right basket contents, nor a clearly lifted parcel. Hand occlusion or a fold of one parcel does not create a second parcel. Two genuinely resting parcels still count when hands touch them.\nFRONT: a parcel's main body has slipped down beyond the platform's robot-facing FRONT edge into the lower body-side area. A small corner protruding while the body remains flat on top is normal.\nRIGHT: a parcel's main body lies on the WHITE TABLE immediately beside the yellow platform's physical RIGHT SIDE, outside the basket. A pink envelope lying lengthwise alongside that side with yellow top visible to its left is right. A blue mailer in the same placement is also right. Contact with the yellow vertical SIDE or a narrow edge still overlapping the yellow top does not restore the body to the platform. No gap is required. A hand approaching, touching or covering a displaced parcel is not proof of carrying. Exclude it only when clearly lifted and carried. Do not confuse the platform FRONT with its RIGHT SIDE.\nNORMAL: none of these conditions. Includes a parcel BODY resting on the yellow TOP with only a small tip overhanging, empty platform without displaced parcels, supply parcels and basket contents.\nIf several failures genuinely exist use multi, then front, then right. Human presence does not determine the answer. Do not invent hidden parcels or support. Output ONLY normal, front, multi, or right. No explanation, JSON, punctuation or other text.",
+  "output_labels": [
+    "normal",
+    "front",
+    "multi",
+    "right"
+  ],
+  "output_contract": "one_token",
+  "failure_priority": [
+    "multi",
+    "front",
+    "right"
+  ],
+  "geometry_mode": "per_frame_platform_top_near_edge_right_edge_visual_relocalization",
+  "input_contract": "One current RGB frame only; no reference images sent.",
+  "limitations": "Single RGB main-body support judgments can be ambiguous under occlusion. No numerical overlap threshold or reachability claim. Right semantics revised from v9: small residual platform contact is allowed; review old labels/metrics before reuse. No model accuracy evaluation performed.",
+  "reference_examples": [],
+  "audit_counterexample": {
+    "session": "outputs/skill_demo/20261109T152129_315766Z",
+    "completed_at_utc": [
+      "2026-11-09T15:21:46.399722+00:00",
+      "2026-11-09T15:21:47.414906+00:00",
+      "2026-11-09T15:21:48.418753+00:00"
+    ],
+    "operator_label": "normal",
+    "observed_issue": "One blue parcel on the platform; multi starts during right-hand contact/occlusion. Model-internal counting error is not observable.",
+    "sent_to_model": false
+  },
+  "platform_relative_regions": {
+    "multi": "two or more independent parcels resting on the identified platform top",
+    "front": "main body slipped below and immediately beyond the identified near/front edge",
+    "right": "main body on adjacent right white tabletop; corner/edge on platform top or contact with platform side allowed"
+  },
+  "prompt_revision": {
+    "parent": "package_three_recoveries_support_surface_v9.json",
+    "changes": [
+      "right depends on MAIN BODY support: white tabletop positive even when a corner/edge remains on yellow top; body on yellow top with slight protrusion remains normal"
+    ],
+    "evaluation": "Operator-defined revision; no model accuracy evaluation performed."
+  },
+  "experiment_only": true,
+  "notes": "Text-only hypothesis tuned on known error images; not deployed. Needs unseen evaluation."
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/media/data/training_data/task4_bottle_handover_lerobot_v3.0/lerobot/data/chunk-000/file-000.parquet",
+    "bytes": 2470802,
+    "sha256": "181e2e5fdd1d25999e7e0f41118aa1235f7ee0b1076002edafc8702b89d69957"
+  },
+  {
+    "path": "/media/data/training_data/task4_bottle_handover_lerobot_v3.0/lerobot/meta/episodes/chunk-000/file-000.parquet",
+    "bytes": 362649,
+    "sha256": "c617ab89792ca4ecb7d393c55e61bb2f1471212ccaea0db62d6314ef3c1e80fd"
+  },
+  {
+    "path": "/media/data/training_data/task4_bottle_handover_lerobot_v3.0/lerobot/meta/info.json",
+    "bytes": 4736,
+    "sha256": "344aa60a091a628ef4fedbc2afb2b315921436cc0c4717cc933eb60044dba69a"
+  },
+  {
+    "path": "/media/data/training_data/task4_bottle_handover_lerobot_v3.0/lerobot/meta/tasks.parquet",
+    "bytes": 2384,
+    "sha256": "356d62c55d300a9fee5c4129e0973ff7afd22c4b2ed7ce6e2209c4f9e0e34777"
+  },
+  {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure_lerobot/right_hand_drag_and_pick/lerobot/data/chunk-000/file-000.parquet",
+    "bytes": 844253,
+    "sha256": "ae46126bfcec926abd330241c6c952ba79e54b5795eb45beeca3ce1fac242c30"
+  },
+  {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure_lerobot/right_hand_drag_and_pick/lerobot/meta/episodes/chunk-000/file-000.parquet",
+    "bytes": 195861,
+    "sha256": "c2497357b49a2a789717c218067af73e21ab99fbb89ecc2476dc55e7a6c273a9"
+  },
+  {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure_lerobot/right_hand_drag_and_pick/lerobot/meta/info.json",
+    "bytes": 4735,
+    "sha256": "e5dfe2819172d75360b2e330a56295a6de291211441d7bec7feb7e07667099e3"
+  },
+  {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure_lerobot/right_hand_drag_and_pick/lerobot/meta/tasks.parquet",
+    "bytes": 2345,
+    "sha256": "3a27e347c5963acae746597bd0494cbe17cda9e0e1f6e8b8562396b9d16b6849"
+  },
+  {
+    "path": "/home/kuavo/jiayi/kuavo-ros-opensource/src/kuavo_assets/models/biped_s49/urdf/biped_s49.urdf",
+    "bytes": 34498,
+    "sha256": "7c9dcd4c4fd84d5f458aef9b9bb1c1b98a4260888587c70c146c5f9e3d566f0a"
+  }
+]

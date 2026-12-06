@@ -56,6 +56,7 @@ class VoteTests(unittest.TestCase):
     def test_recovery_requires_measured_closure_then_stable_release(self):
         from kuavo_deploy.utils.skill_demo import RecoveryGripperCycle
         cycle = RecoveryGripperCycle(self.cycle_spec())
+        cycle.update(0, 0, -.1)
         for t in [0, .2, .4]:
             self.assertEqual(cycle.update(.9, .01, t), 'waiting_for_grasp')
         self.assertEqual(cycle.update(.9, .4, .5), 'waiting_for_grasp')
@@ -74,6 +75,54 @@ class VoteTests(unittest.TestCase):
         cycle.update(0, 0, .2)
         self.assertEqual(cycle.update(.9, .4, .31), 'waiting_for_grasp')
         self.assertEqual(cycle.update(.9, .4, 2), 'waiting_for_grasp')
+
+    def test_initial_closed_hand_is_not_a_new_recovery_cycle(self):
+        from kuavo_deploy.utils.skill_demo import RecoveryGripperCycle
+        cycle=RecoveryGripperCycle(self.cycle_spec())
+        for t in (0.,.2,.4,.6,.8):
+            self.assertEqual(cycle.update(.9,.4,t),'waiting_for_grasp')
+        self.assertEqual(cycle.completed_cycles,0)
+        cycle.update(0,0,1.)
+        cycle.update(.9,.4,1.1)
+        self.assertEqual(cycle.update(.9,.4,1.41),'grasp_observed')
+
+    def test_released_cycle_survives_inference_gap_but_not_reclosure(self):
+        from kuavo_deploy.utils.skill_demo import RecoveryGripperCycle
+        cycle=RecoveryGripperCycle(self.cycle_spec())
+        cycle.update(0,0,0)
+        cycle.update(.9,.4,.1);cycle.update(.9,.4,.41)
+        cycle.update(0,0,.5);cycle.update(0,0,.8)
+        self.assertEqual(cycle.update(0,0,1.01),'released')
+        self.assertEqual(cycle.update(0,0,10.),'released')
+        self.assertEqual(cycle.completed_cycles,1)
+        self.assertEqual(cycle.update(.9,0,10.),'grasp_observed')  # new command, same feedback packet
+        self.assertEqual(cycle.update(.9,.4,10.1),'grasp_observed')
+
+    def test_repeated_sensor_stamp_cannot_confirm_closure(self):
+        from kuavo_deploy.utils.skill_demo import RecoveryGripperCycle
+        cycle=RecoveryGripperCycle(self.cycle_spec())
+        cycle.update(0,0,0)
+        cycle.update(.9,.4,.1)
+        for _ in range(100):
+            self.assertEqual(cycle.update(.9,.4,.1),'waiting_for_grasp')
+        self.assertEqual(cycle.update(.9,.4,.41),'grasp_observed')
+
+    def test_all_three_exits_require_their_own_full_cycle(self):
+        from kuavo_deploy.utils.skill_demo import RecoveryGripperCycle,recovery_exit_ready,recovery_arm_index
+        spec=self.cycle_spec();spec.update(normal_hits=3,recovery_hits=3,recovery_skills={
+            'front':{'arm':'left'},'multi':{'arm':'left'},'right':{'arm':'right'}})
+        scene=dict(last={'skill':'normal'},streak=3,fresh=True)
+        for skill in ('front','multi','right'):
+            cycle=RecoveryGripperCycle(spec)
+            self.assertEqual(recovery_arm_index(spec,skill),15 if skill=='right' else 7)
+            cycle.update(0,0,0)
+            self.assertFalse(recovery_exit_ready(cycle,0,scene,skill,spec))
+            cycle.update(.9,.4,.1);cycle.update(.9,.4,.41)
+            self.assertFalse(recovery_exit_ready(cycle,.4,scene,skill,spec))
+            cycle.update(0,0,.5);cycle.update(0,0,.8);cycle.update(0,0,1.01)
+            self.assertTrue(recovery_exit_ready(cycle,0,scene,skill,spec))
+            self.assertFalse(recovery_exit_ready(cycle,.5,scene,skill,spec))
+            self.assertFalse(recovery_exit_ready(cycle,float('nan'),scene,skill,spec))
 
     def test_exactly_three_different_fresh_recovery_frames(self):
         votes = FreshVotes()
@@ -124,6 +173,13 @@ class VoteTests(unittest.TestCase):
         votes.feed(row, 200, 200)
         self.assertFalse(votes.snapshot(200, 200)['fresh'])
 
+    def test_server_horizon_must_match_per_skill_configuration(self):
+        expected=dict(checkpoint='/tmp/multi',training_config_path='/tmp/multi.yaml',robot_norm_path='/tmp/multi.json',execution_horizon=5)
+        response=dict(adapter='lingbot_vla',which_arm='both',**expected)
+        expected_metadata(response,expected)
+        response['execution_horizon']=25
+        with self.assertRaises(RuntimeError):expected_metadata(response,expected)
+
     def test_wrong_checkpoint_norm_pair_is_rejected(self):
         expected = dict(checkpoint='/tmp/normal', training_config_path='/tmp/normal.yaml', robot_norm_path='/tmp/normal.json')
         response = dict(status='ok', adapter='lingbot_vla', which_arm='both', execution_horizon=25, **expected)
@@ -155,3 +211,50 @@ class VoteTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RightWindowTests(unittest.TestCase):
+    def snapshot(self,labels):
+        votes=FreshVotes()
+        for i,label in enumerate(labels):
+            stamp=100.+i
+            votes.feed(judgment(label,stamp),stamp+.2,stamp+.2)
+        return votes,votes.snapshot(100.+len(labels)-1+.2,100.+len(labels)-1+.2)
+
+    def test_two_of_three_triggers_even_latest_normal(self):
+        from kuavo_deploy.utils.skill_demo import recovery_trigger
+        _,s=self.snapshot(['right','right','normal'])
+        self.assertEqual(recovery_trigger(s),'right')
+        self.assertEqual(s['streak'],1)
+
+    def test_requires_three_votes_and_at_least_two_right(self):
+        from kuavo_deploy.utils.skill_demo import recovery_trigger
+        for labels in (['right']*2,['normal','right','normal']):
+            _,s=self.snapshot(labels)
+            self.assertIsNone(recovery_trigger(s))
+
+    def test_reset_invalid_gap_and_stale_cannot_reuse_right_majority(self):
+        from kuavo_deploy.utils.skill_demo import recovery_trigger
+        for operation in ['reset','invalid','gap','stale']:
+            votes,_=self.snapshot(['right']*5)
+            if operation=='reset':votes.reset()
+            if operation=='invalid':votes.feed(judgment(None,105,accepted=False),105.2,105.2)
+            if operation=='gap':votes.feed(judgment('normal',110),110.2,110.2)
+            now=110.2 if operation in ('gap','stale') else 105.2
+            self.assertIsNone(recovery_trigger(votes.snapshot(now,now)))
+
+    def test_multi_uses_two_of_three_and_front_keeps_consecutive_rule(self):
+        from kuavo_deploy.utils.skill_demo import recovery_trigger
+        _,s=self.snapshot(['multi','normal','multi','normal','multi'])
+        self.assertEqual(recovery_trigger(s),'multi')
+        _,s=self.snapshot(['multi']*2)
+        self.assertIsNone(recovery_trigger(s))
+        _,s=self.snapshot(['front']*3)
+        self.assertEqual(recovery_trigger(s),'front')
+
+    def test_multi_rejects_one_of_three_and_stale_window(self):
+        from kuavo_deploy.utils.skill_demo import recovery_trigger
+        _,s=self.snapshot(['multi','normal','multi','normal','normal'])
+        self.assertIsNone(recovery_trigger(s))
+        votes,_=self.snapshot(['multi','normal','multi','normal','multi'])
+        self.assertIsNone(recovery_trigger(votes.snapshot(110.,110.)))

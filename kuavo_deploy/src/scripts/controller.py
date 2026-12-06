@@ -110,7 +110,7 @@ def main():
 控制指令说明:
   pause   - 暂停机械臂运动 (发送SIGUSR1信号)
   resume  - 恢复机械臂运动 (发送SIGUSR1信号)
-  stop    - 停止机械臂运动 (发送SIGUSR2信号)
+  stop    - 停止机械臂运动 (发送S2IGUSR2信号)
   status  - 显示当前运行的script.py进程状态
         """
     )

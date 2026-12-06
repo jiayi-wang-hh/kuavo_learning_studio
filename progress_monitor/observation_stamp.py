@@ -13,4 +13,5 @@ def stamp_observation(selected_timestamps, ros_now, wall_now=None, clock_domain=
     return dict(observation_id=uuid.uuid4().hex,
                 snapshot_wall_timestamp=time.time() if wall_now is None else float(wall_now),
                 camera_timestamps=cameras, capture_clock_domain=clock_domain,
+                state_timestamps={k: float(v) for k, v in selected_timestamps.items() if k in ("joint_q", "gripper")},
                 frame_age_at_snapshot_ms=None if oldest is None or float(ros_now) < oldest else 1000 * (float(ros_now) - oldest))

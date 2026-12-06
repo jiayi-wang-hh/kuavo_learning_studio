@@ -288,6 +288,7 @@ class LingBotVlaAdapter(ModelServerAdapter):
             "robot_norm_path": str(self.robot_norm_path),
             "execution_horizon": self.execution_horizon,
             "progress_monitor": {
+                "log_path": str(self._progress_monitor._stream.resolve()) if self._progress_monitor else None,
                 "enabled": bool(self._progress_monitor and self._progress_monitor.enabled),
                 "failure": self._progress_monitor_error or (self._progress_monitor.failure if self._progress_monitor else None),
             },

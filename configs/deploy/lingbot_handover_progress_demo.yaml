@@ -1,0 +1,127 @@
+server_config: configs/server/lingbot_handover_progress.yaml
+skill_profiles:
+  normal: handover_normal
+  fallen: handover_fallen
+recovery_skills:
+  fallen:
+    arm: right
+    use_right_arm_entry: false
+    instruction: Drag the lying down bottle to the right position and pick it up with
+      right hand.
+vla_gpu: '1'
+vlm_gpu: '1'
+skill_service_manifest: outputs/handover_progress_skill_servers/current.json
+vlm_python: /home/kuavo/miniforge3/envs/qwen35/bin/python
+vlm_prompt: vlm_test/prompts/bottle_handover_fallen_v2.json
+vlm_model: /media/data/jiayi/hf_model/Qwen3.5-9B
+vlm_precision: bf16
+qwen_service_url: http://127.0.0.1:5562
+recovery_hits: 3
+normal_hits: 3
+max_vote_gap_seconds: 2.5
+max_vlm_result_age: 1.5
+max_observation_age: 0.5
+monitor_loss_timeout: 3.0
+monitor_recovery_timeout: 15.0
+startup_timeout: 900.0
+rpc_timeout_ms: 15000
+settle_timeout: 8.0
+settle_window: 0.5
+settle_max_joint_delta: 0.015
+settle_max_joint_velocity: 0.05
+recovery_timeout: 180.0
+verify_timeout: 60.0
+minimum_recovery_seconds: 2.0
+max_recoveries: 3000000000
+demo_timeout: 600.0
+left_release_threshold: 0.15
+release_stable_seconds: 0.5
+left_grasp_command_threshold: 0.5
+left_grasp_feedback_threshold: 0.25
+grasp_stable_seconds: 0.3
+recovery_right_arm_entry:
+  enabled: false
+normal_instruction: Pick up the bottle with right hand, hand it over to left hand,
+  then put it in the basket.
+grasp_command_threshold: 0.5
+grasp_feedback_threshold: 0.25
+release_threshold: 0.15
+vlm_after_a2:
+  enabled: false
+task_anchor:
+  enabled: true
+  progress_log: outputs/progress_monitor/handover_unused.jsonl
+  bag_initial_final_tolerance: 0.08
+  motion_vlm_loss_timeout: 3.0
+  history_seconds: 90.0
+  max_progress_age: 3.5
+  confidence: 0.7
+  candidate_seconds: 0.3
+  max_sample_gap: 0.3
+  candidate_speed: 0.05
+  stationary_delta: 0.015
+  motion_speed: 0.1
+  open_threshold: 0.15
+  pose_tolerance: 0.08
+  max_transition_delta: 2.0
+  resume_timeout: 12.0
+  resume_hits: 2
+  skills:
+    fallen:
+      arm: right
+      resume_processes:
+      - P3
+  motion:
+    duration: 1.0
+    rate_hz: 100
+    max_velocity: 0.4
+    max_acceleration: 0.8
+    arrival_tolerance: 0.08
+    left_hold_tolerance: 0.1
+    arrival_timeout: 30.0
+    stable_seconds: 0.5
+recovery_entry_mode: visual_precontact
+recovery_policy_handoff:
+  enabled: true
+  max_joint_step: 0.025
+  ramp_steps: 4
+  timeout: 12.0
+pre_recovery_release:
+  enabled: false
+handover_entry_release:
+  enabled: true
+  timeout: 5.0
+  stable_seconds: 0.5
+  open_threshold: 0.15
+  arm_drift_tolerance: 0.1
+transition_safety:
+  enabled: false
+output_root: outputs/handover_progress_demo
+recovery_completion:
+  fallen: held
+preserve_eef_on_switch: true
+closed_hand_entry: current
+held_required_grasps: 2
+held_terminal_pose:
+  reference: configs/deploy/handover_terminal_poses.json
+  joint_tolerance: 0.15
+  position_tolerance: 0.05
+held_exit_evidence: any
+handover_success_prompt: vlm_test/prompts/bottle_handover_right_chest_v2.json
+handover_normal_resume_reference: configs/deploy/handover_normal_early_resume.json
+precontact_entry:
+  require_visual_review: true
+  camera_file: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/camera.json
+  urdf: /home/kuavo/jiayi/kuavo-ros-opensource/src/kuavo_assets/models/biped_s49/urdf/biped_s49.urdf
+  selection_timeout: 15.0
+  max_selection_image_age: 3.0
+  banks:
+    fallen: /home/kuavo/jiayi/kuavo_learning_studio/configs/deploy/precontact_entry/handover_fallen.json
+progress_experiment:
+  enabled: true
+  head: outputs/progress_monitor_baseline_v1/handover_runtime_head.npz
+  weights: /home/kuavo/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  weights_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  confidence: 0.94
+  stable_frames: 3
+  prediction_timeout_seconds: 15.0

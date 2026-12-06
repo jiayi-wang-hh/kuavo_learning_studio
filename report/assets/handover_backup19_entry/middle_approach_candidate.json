@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "skill": "fallen",
+  "unit": "radians",
+  "dataset": "/media/data/training_data/task4-a_bottle_handover_failure/backup/lerobot",
+  "stage": "middle_pregrasp_approach",
+  "method": "Coordinate-wise median across 19 per-episode medians, then nearest actual measured frame in the SAME stage; all14 joints unscaled Euclidean distance. Every episode has one vote.",
+  "episode_count": 19,
+  "sample_count": 154,
+  "median": [
+    0.07782211899757385,
+    0.13960464298725128,
+    -0.23510973900556564,
+    -2.0832388401031494,
+    0.2875134348869324,
+    0.046949710696935654,
+    0.3689182996749878,
+    -0.14414511620998383,
+    -0.11652656272053719,
+    -0.04107531160116196,
+    -1.8555707931518555,
+    0.527605414390564,
+    0.20671889185905457,
+    0.49382831156253815
+  ],
+  "target": [
+    0.07756726443767548,
+    0.13998599350452423,
+    -0.23510995507240295,
+    -2.081331491470337,
+    0.2875136435031891,
+    0.047717150300741196,
+    0.36891892552375793,
+    -0.12281163781881332,
+    -0.11709843575954437,
+    -0.08609229326248169,
+    -1.865395188331604,
+    0.5383879542350769,
+    0.24945814907550812,
+    0.5238026976585388
+  ],
+  "representative": {
+    "episode": 2,
+    "frame": 45,
+    "timestamp": 4.5
+  },
+  "gripper_feedback": [
+    0.0,
+    0.0
+  ],
+  "gripper_command": [
+    0.0,
+    0.0
+  ],
+  "median_to_target_l2_rad": 0.0736498481615933,
+  "median_to_target_max_joint_rad": 0.04501698166131973,
+  "episode_median_distance_quantiles_rad": [
+    0.16291786309463718,
+    0.2162667152889654,
+    0.28862044499185135,
+    0.3312345140557662,
+    0.9173470569408037
+  ],
+  "right_ee_episode_position_quantiles_m": [
+    [
+      0.3306572322068092,
+      -0.42338900633039644,
+      0.15889284942859414
+    ],
+    [
+      0.42441006357562566,
+      -0.33804165960353594,
+      0.17283111835883605
+    ],
+    [
+      0.4461142216106746,
+      -0.32324084076070375,
+      0.18754115279846567
+    ],
+    [
+      0.4620266017813223,
+      -0.28943763640959763,
+      0.19743320804251424
+    ],
+    [
+      0.5761999721803132,
+      -0.2572861004081574,
+      0.23470740175886098
+    ]
+  ],
+  "target_left_xyz_m": [
+    0.36538235655265083,
+    0.1802524555009502,
+    0.23244246778302985
+  ],
+  "target_right_xyz_m": [
+    0.44450640179793927,
+    -0.3469651803685681,
+    0.1893208928356646
+  ],
+  "source": {
+    "path": "/media/data/training_data/task4-a_bottle_handover_failure/backup/lerobot/data/chunk-000/file-000.parquet",
+    "sha256": "cacae24c83e342619fc9b291d55740f99267f58f75006cbb9ab6379bc0767e8a"
+  },
+  "review_status": "offline_candidate_only_not_deployed",
+  "limitations": "A fixed measured posture, not a bottle-relative grasp target; joint median is not an IK or collision certificate. First-frame prefixes can be very short. No model inference or robot test."
+}

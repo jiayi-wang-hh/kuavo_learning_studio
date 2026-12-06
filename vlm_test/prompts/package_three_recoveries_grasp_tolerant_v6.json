@@ -1,0 +1,31 @@
+{
+  "definition_version": "three_recoveries_grasp_tolerant_v6",
+  "skill_prompt": "Inspect ONE CURRENT RGB image of a Kuavo package-sorting workspace. Classify the CURRENT parcel placement as normal, front, multi, or right. These labels select existing skills; they do not certify that a skill has completed.\nLocate the raised yellow sorting platform, its physical robot-facing near/front edge, the left supply area, the white tabletop immediately to the right of the platform, and the right collection basket. Re-identify these regions independently in every image. Do not use fixed pixels, an old ROI, the image bottom, yellow tape, or the white table edge as the platform edge. Inspect entire colored parcel bodies, not just shipping labels.\nmulti: Select this ONLY when you can positively identify at least two INDEPENDENT physical parcel bodies resting together on the raised yellow platform, including a genuine overlap or stack. You must distinguish a second parcel body, not merely a second visible patch of the same parcel. Two shipping labels, two colors, a folded edge, a crease, a white shipping-label panel next to blue fabric, or the front and back surfaces of ONE flexible mailer do not establish two parcels. The robot's black fingers, palm, wrist, cables and metallic arm are NOT parcels. Gripper contact and deformation can split the visible silhouette of one mailer into multiple lobes; count it as ONE parcel unless a separate second parcel body is actually supported by visible evidence. Partial occlusion does not create another parcel. A truly overlapping second parcel need not be fully visible, but there must be identifiable parcel-body evidence independent of the first.\nNORMAL GRASP COUNTEREXAMPLE: One blue mailer with one white shipping-label area rests on the yellow platform. A black robot hand approaches, touches, covers, squeezes, folds, turns, lifts or carries that mailer. Blue material and white material remain visible around different fingers. This is still ONE parcel, and is normal unless a separate front/right failure is clearly visible. Do not select multi merely because the hand covers its center or because its shape changes. The same rule applies to a single pink envelope.\nDo not count parcels in the left supply area or right collection basket, even when perspective makes them close to the platform. A clearly carried parcel passing above another parcel is not two parcels resting together. Conversely, a hand being present is NOT an automatic normal rule: if two distinct parcel bodies are clearly resting on the platform, select multi even if a hand approaches them. If a second parcel body cannot actually be identified, do not infer it; evaluate front/right, otherwise normal.\nfront: A parcel's main body or ordinary grasp region has clearly slipped into the lower robot-facing/front area beyond the platform's near edge. It needs to be lifted back onto the platform. A rear portion may still be supported. Floor contact or witnessing a fall is not required. A parcel mostly flat on the platform with its main body and ordinary grasp area still on top remains normal when only a corner, tip, or lower edge slightly overhangs. Apply this tolerance to blue mailers and pink envelopes.\nright: A parcel's main body is resting on the white tabletop immediately to the right of the yellow platform, displaced from its normal platform-top pose and outside the right collection basket. It needs to be picked up by the right arm and returned to the platform. A parcel already inside the basket is normal. A small corner overhang of an otherwise ordinary platform-top parcel is not this failure. A parcel visibly grasped and carried during transfer is not by itself this failure.\nnormal: No defined failure placement is clearly visible. This includes a single parcel in an ordinary platform-top placement, tolerated minor overhang, parcels in the left supply area or inside the right basket, and an empty platform without a misplaced front/right parcel.\nIf multiple failures are clearly present, use the deterministic priority multi, then front, then right: clear excess platform occupancy before returning displaced parcels. This is a routing convention, not a claim of collision-free planning. Do not invent an invisible second parcel or a hidden fall. Robot motion, human presence, and whether VLA is running do not determine the label. Occlusion alone is not evidence of failure. A hand merely approaching or touching a displaced parcel does not restore its placement.\nReturn exactly ONE token from: normal, front, multi, right. No JSON, explanation, reasoning, punctuation, coordinates, markdown, or other text.",
+  "output_labels": [
+    "normal",
+    "front",
+    "multi",
+    "right"
+  ],
+  "output_contract": "one_token",
+  "failure_priority": [
+    "multi",
+    "front",
+    "right"
+  ],
+  "geometry_mode": "per_frame_vlm_visual_relocalization_no_fixed_roi",
+  "input_contract": "One current RGB frame only; no reference images sent.",
+  "limitations": "Prompt revision based on operator-reported normal-grasp false positives and inspection of corresponding images. No new VLM accuracy evaluation has been run. Gripper presence is not a blanket exclusion. Overlapping same-color parcels, occlusion and mixed failures require fresh labelled evaluation.",
+  "reference_examples": [],
+  "audit_counterexample": {
+    "session": "outputs/skill_demo/20261109T152129_315766Z",
+    "completed_at_utc": [
+      "2026-11-09T15:21:46.399722+00:00",
+      "2026-11-09T15:21:47.414906+00:00",
+      "2026-11-09T15:21:48.418753+00:00"
+    ],
+    "operator_label": "normal",
+    "observed_issue": "One blue parcel on the platform; multi starts during right-hand contact/occlusion. Model-internal counting error is not observable.",
+    "sent_to_model": false
+  }
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "session": "20261118T103235_058067Z",
+    "entry_candidate": "B",
+    "ready": 1794997985.5013402,
+    "recovery": 1794997986.0116525,
+    "grips": [
+      {
+        "time": 1794997990.7624013,
+        "stage": "grasp_observed",
+        "command": 0.9895542860031128,
+        "feedback": 0.5099999904632568
+      },
+      {
+        "time": 1794997999.6443005,
+        "stage": "released",
+        "command": -0.010087192058563232,
+        "feedback": 0.0
+      },
+      {
+        "time": 1794998005.801703,
+        "stage": "grasp_observed",
+        "command": 0.9798301458358765,
+        "feedback": 0.8999999761581421
+      },
+      {
+        "time": 1794998024.4831848,
+        "stage": "released",
+        "command": -0.013976871967315674,
+        "feedback": 0.0
+      }
+    ],
+    "frames": [
+      {
+        "label": "Ready",
+        "stamp": 1794997985.4594848,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00000875_1794997985459484928.png",
+        "target_time": 1794997985.5013402
+      },
+      {
+        "label": "Close1 cmd",
+        "stamp": 1794997989.497621,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00000996_1794997989497620992.png",
+        "target_time": 1794997989.983464
+      },
+      {
+        "label": "Grasp1 proxy",
+        "stamp": 1794997991.500009,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00001056_1794997991500008960.png",
+        "target_time": 1794997991.7624013
+      },
+      {
+        "label": "Release1",
+        "stamp": 1794997999.609642,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00001299_1794997999609641984.png",
+        "target_time": 1794997999.6443005
+      },
+      {
+        "label": "Grasp2 proxy",
+        "stamp": 1794998006.684722,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00001511_1794998006684721920.png",
+        "target_time": 1794998006.801703
+      },
+      {
+        "label": "End",
+        "stamp": 1794998026.942181,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103235_058067Z/monitor/20261118T103235_924653Z/images/0_00002118_1794998026942181120.png",
+        "target_time": 1794998027.297789
+      }
+    ]
+  },
+  {
+    "session": "20261118T103112_046786Z",
+    "entry_candidate": "A",
+    "ready": 1794997894.0088875,
+    "recovery": 1794997894.5364144,
+    "grips": [
+      {
+        "time": 1794997908.110189,
+        "stage": "grasp_observed",
+        "command": 0.9856646060943604,
+        "feedback": 0.8799999952316284
+      }
+    ],
+    "frames": [
+      {
+        "label": "Ready",
+        "stamp": 1794997894.351062,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00000634_1794997894351062016.png",
+        "target_time": 1794997894.0088875
+      },
+      {
+        "label": "Close1 cmd",
+        "stamp": 1794997906.498847,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00000998_1794997906498846976.png",
+        "target_time": 1794997906.3120534
+      },
+      {
+        "label": "Grasp1 proxy",
+        "stamp": 1794997909.5024278,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00001088_1794997909502427904.png",
+        "target_time": 1794997909.110189
+      },
+      {
+        "label": "After close1",
+        "stamp": 1794997914.575147,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00001240_1794997914575147008.png",
+        "target_time": 1794997914.110189
+      },
+      {
+        "label": "Late",
+        "stamp": 1794997922.6847832,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00001483_1794997922684783104.png",
+        "target_time": 1794997922.196464
+      },
+      {
+        "label": "End",
+        "stamp": 1794997924.687165,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T103112_046786Z/monitor/20261118T103112_879243Z/images/0_00001543_1794997924687164928.png",
+        "target_time": 1794997925.696464
+      }
+    ]
+  },
+  {
+    "session": "20261118T102848_760186Z",
+    "entry_candidate": "B",
+    "ready": 1794997762.472355,
+    "recovery": 1794997763.0059135,
+    "grips": [
+      {
+        "time": 1794997769.550435,
+        "stage": "grasp_observed",
+        "command": 1.005112886428833,
+        "feedback": 0.44999998807907104
+      },
+      {
+        "time": 1794997777.2158246,
+        "stage": "released",
+        "command": 0.001581728458404541,
+        "feedback": 0.0
+      },
+      {
+        "time": 1794997783.1759875,
+        "stage": "grasp_observed",
+        "command": 0.9934439659118652,
+        "feedback": 0.5899999737739563
+      },
+      {
+        "time": 1794997787.930933,
+        "stage": "released",
+        "command": -0.013976871967315674,
+        "feedback": 0.0
+      },
+      {
+        "time": 1794997795.7652152,
+        "stage": "grasp_observed",
+        "command": 0.9992784261703491,
+        "feedback": 0.6100000143051147
+      },
+      {
+        "time": 1794997800.794972,
+        "stage": "released",
+        "command": -0.006197571754455566,
+        "feedback": 0.0
+      },
+      {
+        "time": 1794997809.0038798,
+        "stage": "grasp_observed",
+        "command": 0.9953887462615967,
+        "feedback": 0.8899999856948853
+      },
+      {
+        "time": 1794997826.7175555,
+        "stage": "released",
+        "command": 0.011305898427963257,
+        "feedback": 0.0
+      }
+    ],
+    "frames": [
+      {
+        "label": "Ready",
+        "stamp": 1794997762.260582,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00000966_1794997762260581888.png",
+        "target_time": 1794997762.472355
+      },
+      {
+        "label": "Close1 cmd",
+        "stamp": 1794997768.334473,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00001148_1794997768334472960.png",
+        "target_time": 1794997768.6776528
+      },
+      {
+        "label": "Grasp1 proxy",
+        "stamp": 1794997770.33686,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00001208_1794997770336859904.png",
+        "target_time": 1794997770.550435
+      },
+      {
+        "label": "Release1",
+        "stamp": 1794997777.411944,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00001420_1794997777411943936.png",
+        "target_time": 1794997777.2158246
+      },
+      {
+        "label": "Grasp2 proxy",
+        "stamp": 1794997784.4870348,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00001632_1794997784487034880.png",
+        "target_time": 1794997784.1759875
+      },
+      {
+        "label": "End",
+        "stamp": 1794997829.040017,
+        "image": "/home/kuavo/jiayi/kuavo_learning_studio/outputs/handover_skill_demo/20261118T102848_760186Z/monitor/20261118T102849_676229Z/images/0_00002966_1794997829040016896.png",
+        "target_time": 1794997829.695785
+      }
+    ]
+  }
+]

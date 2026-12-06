@@ -1,0 +1,4 @@
+{
+  "skill_prompt": "Count the distinct parcels resting on the TOP of the raised yellow sorting platform in this RGB image. Exclude parcels in the left supply area, in the right basket, on the lower white table beside or in front of the platform, and parcels clearly lifted and carried. Include ordinary platform-top placements with a small corner overhang. Output ONLY one digit from 0 to 6. No explanation or other text.",
+  "output_contract": "single_digit_0_to_6"
+}

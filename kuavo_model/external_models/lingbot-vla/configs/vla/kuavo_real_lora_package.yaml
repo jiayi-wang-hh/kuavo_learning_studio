@@ -21,7 +21,7 @@ train:
   use_wandb: true
   wandb_project: lingbotvla
   wandb_name: package_lora
-  output_dir: ../../../outputs/kuavo_lingbotvla/task3_package_lora/vlm_action_bs1_ga8_fsdp2
+  output_dir: ../../../outputs/kuavo_lingbotvla/task3_package_lora/vlm_action_bs1_ga8_fsdp12
   chunk_size: 50
 
   data_parallel_mode: fsdp2
@@ -71,7 +71,9 @@ train:
 
   lora_target_modules: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,qkv,proj
 
-  lora_target_scope: model.qwenvl_with_expert.qwen_expert.model.layers,model.qwenvl_with_expert.qwenvl.model.layers,model.qwenvl_with_expert.qwenvl.visual.blocks.30,model.qwenvl_with_expert.qwenvl.visual.blocks.31
+  # lora_target_scope: model.qwenvl_with_expert.qwen_expert.model.layers,model.qwenvl_with_expert.qwenvl.model.layers,model.qwenvl_with_expert.qwenvl.visual.blocks.30,model.qwenvl_with_expert.qwenvl.visual.blocks.31
+  lora_target_scope: model.qwenvl_with_expert.qwen_expert.model.layers,model.qwenvl_with_expert.qwenvl.model.layers,model.qwenvl_with_expert.qwenvl.visual.blocks.20,model.qwenvl_with_expert.qwenvl.visual.blocks.21,model.qwenvl_with_expert.qwenvl.visual.blocks.22,model.qwenvl_with_expert.qwenvl.visual.blocks.23,model.qwenvl_with_expert.qwenvl.visual.blocks.24,model.qwenvl_with_expert.qwenvl.visual.blocks.25,model.qwenvl_with_expert.qwenvl.visual.blocks.26,model.qwenvl_with_expert.qwenvl.visual.blocks.27,model.qwenvl_with_expert.qwenvl.visual.blocks.28,model.qwenvl_with_expert.qwenvl.visual.blocks.29,model.qwenvl_with_expert.qwenvl.visual.blocks.30,model.qwenvl_with_expert.qwenvl.visual.blocks.31
+
 
   lora_trainable_modules: model.state_proj,model.action_in_proj,model.action_out_proj,model.action_time_mlp_in,model.action_time_mlp_out,model.time_mlp_in,model.time_mlp_out
 

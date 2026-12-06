@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "dataset": "/media/data/training_data/task4-a_bottle_handover_failure_lerobot/right_hand_drag_and_pick/lerobot",
+  "fps": 10,
+  "reviewer": "user",
+  "g_semantics": "Last clearly precontact frame before first right-hand contact with the bottle.",
+  "window": {
+    "relative_start": -30,
+    "relative_stop_exclusive": -10,
+    "include_partial_windows": true,
+    "episode_equal_weight": true
+  },
+  "annotations": [
+    {
+      "episode": 0,
+      "anchor_frame": 76,
+      "last_clear_frame": 76,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 1,
+      "anchor_frame": 76,
+      "last_clear_frame": 76,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 2,
+      "anchor_frame": 82,
+      "last_clear_frame": 82,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 3,
+      "anchor_frame": 61,
+      "last_clear_frame": 61,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 4,
+      "anchor_frame": 79,
+      "last_clear_frame": 79,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 5,
+      "anchor_frame": 86,
+      "last_clear_frame": 86,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 6,
+      "anchor_frame": 58,
+      "last_clear_frame": 58,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 7,
+      "anchor_frame": 55,
+      "last_clear_frame": 55,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 8,
+      "anchor_frame": 68,
+      "last_clear_frame": 68,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 9,
+      "anchor_frame": 44,
+      "last_clear_frame": 44,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 10,
+      "anchor_frame": 60,
+      "last_clear_frame": 60,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 11,
+      "anchor_frame": 36,
+      "last_clear_frame": 36,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 12,
+      "anchor_frame": 42,
+      "last_clear_frame": 42,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 13,
+      "anchor_frame": 50,
+      "last_clear_frame": 50,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 14,
+      "anchor_frame": 71,
+      "last_clear_frame": 71,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 15,
+      "anchor_frame": 48,
+      "last_clear_frame": 48,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 16,
+      "anchor_frame": 42,
+      "last_clear_frame": 42,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 17,
+      "anchor_frame": 47,
+      "last_clear_frame": 47,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 18,
+      "anchor_frame": 33,
+      "last_clear_frame": 33,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 19,
+      "anchor_frame": 40,
+      "last_clear_frame": 40,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 20,
+      "anchor_frame": 32,
+      "last_clear_frame": 32,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 21,
+      "anchor_frame": 43,
+      "last_clear_frame": 43,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 22,
+      "anchor_frame": 35,
+      "last_clear_frame": 35,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 23,
+      "anchor_frame": 25,
+      "last_clear_frame": 25,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 24,
+      "anchor_frame": 32,
+      "last_clear_frame": 32,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 25,
+      "anchor_frame": 51,
+      "last_clear_frame": 51,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 26,
+      "anchor_frame": 37,
+      "last_clear_frame": 37,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 27,
+      "anchor_frame": 40,
+      "last_clear_frame": 40,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 28,
+      "anchor_frame": 47,
+      "last_clear_frame": 47,
+      "status": "confirmed",
+      "reviewer": "user"
+    },
+    {
+      "episode": 29,
+      "anchor_frame": 12,
+      "last_clear_frame": 12,
+      "status": "confirmed",
+      "reviewer": "user"
+    }
+  ],
+  "import_provenance": {
+    "source": "/home/kuavo/yushan/LeTools-Learning/experiments/vlm_recovery_real/tasks/bottle_handover/assets/fallen/entry_precontact_g30_g10_annotations.json",
+    "sha256": "5801fdc18d208ac595b69271ce07bc24a9ef492903f7d603c281882fb1a924df",
+    "note": "Contact annotations reviewed in the colleague project for the identical source dataset; no new human review performed here."
+  },
+  "distribution_sha256": "80e74a7295a5278e1cc9eabd74b93a625c0ce9daf271582a06b9487ece41f5e6"
+}

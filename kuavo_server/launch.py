@@ -85,6 +85,12 @@ def wrap_with_env(cmd: list[str], env_block: dict[str, Any]) -> list[str]:
     if mode == "none":
         return cmd
 
+    if mode == "python":
+        executable = Path(expand(env_block["executable"]))
+        if not executable.is_file() or not os.access(executable, os.X_OK):
+            raise ValueError(f"Python executable unavailable: {executable}")
+        return [str(executable), *cmd[1:]]
+
     if mode == "uv":
         project = expand(env_block.get("project") or "")
         if not project:

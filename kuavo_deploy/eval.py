@@ -231,7 +231,8 @@ def print_task_menu(config_path="<config_path>", use_color=True):
         ("back_to_start", "普通任务: 回到 start_bag 起始位"),
         ("offline_bag", "离线任务：从一条 bag 读取 obs，跑完整推理链路并和 bag action 做误差验证"),
         ("退出", ""),
-        ("auto_skill_demo", "自动 Normal→Recovery→Normal Demo：VLM连续3次触发，无人工切换确认"),
+        ("auto_skill_demo", "自动 VLM＋VLA Skills：按部署配置选择任务"),
+        ("handover_progress", "Handover + 五阶段 progress 实验；需要独立模型服务"),
         ("skill_preflight", "仅校验 Skill checkpoint/config/norm 路径，不启动模型或机器人"),
     ]
 
@@ -300,7 +301,7 @@ def main():
     while True:
         print_task_menu(config_path=config_path, use_color=True)
 
-        sub_choice = input("请选择要执行的示例 (1-10): ").strip()
+        sub_choice = input("请选择要执行的示例 (1-11): ").strip()
 
         def start_task(cmd, skill_demo=False):
             global current_proc, current_is_skill_demo
@@ -328,10 +329,16 @@ def main():
         elif sub_choice == "8":
             print("退出")
             break
-        elif sub_choice in ("9", "10"):
+        elif sub_choice in ("9", "10", "11"):
             demo = script_dir / "src" / "scripts" / "script_skill_demo.py"
             command = [sys.executable, str(demo), "--config", config_path]
             if sub_choice == "10":
+                if Path(config_path).resolve() != (script_dir.parent / "configs/deploy/deploy_lingbot_handover.yaml").resolve():
+                    print("菜单 10 仅支持 Handover 部署配置。")
+                    continue
+                command += ["--demo-config", str(script_dir.parent / "configs/deploy/lingbot_handover_progress_demo.yaml")]
+                start_task(command + ["--execute"], skill_demo=True)
+            elif sub_choice == "11":
                 subprocess.run(command + ["--preflight"], check=False)
             else:
                 start_task(command + ["--execute"], skill_demo=True)

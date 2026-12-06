@@ -16,14 +16,20 @@ class RemoteQwenAdapter:
         self.url = url.rstrip('/')
         with urlopen(self.url + '/metadata', timeout=5) as response:
             metadata = json.load(response)
-        if metadata != {'model_path': str(Path(model_path).resolve()), 'precision': precision}:
+        self.one_token_supported = metadata.get('one_token_supported', False)
+        if metadata.get('model_path') != str(Path(model_path).resolve()) or metadata.get('precision') != precision:
             raise RuntimeError(f'Qwen service configuration mismatch: {metadata}')
 
-    def generate_raw(self, image, prompt, *, max_new_tokens=24, before_generate=None):
+    def generate_raw(self, image, prompt, *, max_new_tokens=24, before_generate=None, allowed_labels=None):
+        if allowed_labels is not None:
+            from vlm_test.skill_labels import validate_labels
+            validate_labels(allowed_labels)
+            if not self.one_token_supported:
+                raise RuntimeError('Restart qwen_service: the running service does not support one-token classification')
         buffer = BytesIO()
         image.save(buffer, format='PNG', compress_level=0)
         payload = json.dumps(dict(image=base64.b64encode(buffer.getvalue()).decode(), prompt=prompt,
-                                  max_new_tokens=max_new_tokens, deadline_mono=time.monotonic() + .5)).encode()
+                                  max_new_tokens=1 if allowed_labels else max_new_tokens, allowed_labels=allowed_labels, deadline_mono=time.monotonic() + .5)).encode()
         if before_generate:
             before_generate()
         request = Request(self.url + '/generate', data=payload, headers={'Content-Type': 'application/json'})
@@ -39,7 +45,7 @@ def main():
     parser.add_argument('--port', type=int, default=5560)
     args = parser.parse_args()
     lock = threading.Lock()
-    metadata = dict(model_path=str(args.model_path.resolve()), precision=args.precision)
+    metadata = dict(model_path=str(args.model_path.resolve()), precision=args.precision, one_token_supported=True)
     adapter = None
 
     class Handler(BaseHTTPRequestHandler):
@@ -73,7 +79,12 @@ def main():
                 fresh()
                 from PIL import Image
                 image = Image.open(BytesIO(base64.b64decode(body['image']))).convert('RGB')
-                raw, timing = adapter.generate_raw(image, body['prompt'], max_new_tokens=24, before_generate=fresh)
+                labels = body.get('allowed_labels')
+                if labels is not None:
+                    from vlm_test.skill_labels import validate_labels
+                    validate_labels(labels)
+                raw, timing = adapter.generate_raw(image, body['prompt'], max_new_tokens=1 if labels else 24,
+                                                   before_generate=fresh, allowed_labels=labels)
                 self.reply(200, dict(raw=raw, timing=timing))
             except Exception as exc:
                 self.reply(500, dict(error=f'{type(exc).__name__}: {exc}'))

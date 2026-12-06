@@ -1,0 +1,74 @@
+{
+  "/dexhand/state": {
+    "bag_time": 1793970405.1053097,
+    "header_time": 1793970405.1048613,
+    "names": [
+      "l_thumb",
+      "l_thumb_aux",
+      "l_index",
+      "l_middle",
+      "l_ring",
+      "l_pinky",
+      "r_thumb",
+      "r_thumb_aux",
+      "r_index",
+      "r_middle",
+      "r_ring",
+      "r_pinky"
+    ],
+    "position": [
+      0.0,
+      99.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      99.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "/sensors_data_raw": {
+    "bag_time": 1793970405.1059735,
+    "header_time": 1793970405.1058922,
+    "arms": [
+      0.028362901996866845,
+      0.1388413159422382,
+      -0.2263338018872811,
+      -1.7627975901041426,
+      -0.07641431718982553,
+      -0.00416473254015675,
+      -0.035064466360965926,
+      0.09941202199263191,
+      -0.16325638473535858,
+      0.37091431428152866,
+      -2.0447087461799045,
+      0.1542380822190316,
+      -0.38799198021107545,
+      0.3952389184201396
+    ]
+  },
+  "/cam_r/color/image_raw/compressed": {
+    "bag_time": 1793970405.106809,
+    "header_time": 1793970405.0922554,
+    "image": "/tmp/bag_entry_audit/multi_cam_r.jpg"
+  },
+  "/control_robot_hand_position": {
+    "bag_time": 1793970405.1070528,
+    "header_time": 1793970405.1069596,
+    "message": "header: \n  seq: 130313\n  stamp: \n    secs: 1793970405\n    nsecs: 106959560\n  frame_id: ''\nleft_hand_position: [0, 100, 0, 0, 0, 0]\nright_hand_position: [0, 100, 0, 0, 0, 0]"
+  },
+  "/cam_l/color/image_raw/compressed": {
+    "bag_time": 1793970405.108862,
+    "header_time": 1793970405.0937927,
+    "image": "/tmp/bag_entry_audit/multi_cam_l.jpg"
+  },
+  "/cam_h/color/image_raw/compressed": {
+    "bag_time": 1793970405.1231756,
+    "header_time": 1793970405.071151,
+    "image": "/tmp/bag_entry_audit/multi_cam_h.jpg"
+  }
+}
